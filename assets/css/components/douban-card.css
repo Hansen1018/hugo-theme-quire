@@ -48,8 +48,8 @@
   --dc-green-28: rgba(46, 139, 87, .28);
   --dc-gold: #e6a23c;
   border-radius: 16px;
-  background: var(--glass-bg, rgba(255, 255, 255, .045));
-  border: 1px solid var(--line, rgba(255, 255, 255, .08));
+  background: var(--glass-bg);
+  border: 1px solid var(--line);
   text-decoration: none !important;
   color: inherit;
   position: relative;
@@ -64,14 +64,14 @@
   position: absolute;
   inset: 0 auto 0 0;
   width: 3px;
-  background: linear-gradient(180deg, var(--dc-green), var(--accent-2, #22d3ee));
+  background: linear-gradient(180deg, var(--dc-green), var(--accent-2));
   opacity: .5;
   transition: opacity .2s ease;
 }
 
 .douban-card:hover {
-  background: var(--glass-bg-hover, rgba(255, 255, 255, .075));
-  border-color: var(--line-strong, rgba(255, 255, 255, .16));
+  background: var(--glass-bg-hover);
+  border-color: var(--line-strong);
   transform: translateY(-1px);
   box-shadow: 0 6px 24px -12px rgba(0, 0, 0, .5);
 }
@@ -104,7 +104,7 @@
   border: 0;
   border-radius: 8px;
   object-fit: cover;
-  background: var(--bg-2, rgba(255, 255, 255, .04));
+  background: var(--bg-2);
   box-shadow: 0 2px 10px -4px rgba(0, 0, 0, .6);
 }
 
@@ -220,9 +220,9 @@
 .douban-card__fact {
   font: 500 11px/1 var(--font-sans, system-ui, sans-serif);
   font-variant-numeric: tabular-nums;
-  color: var(--ink-2, rgba(255, 255, 255, .72));
-  background: var(--bg-2, rgba(255, 255, 255, .04));
-  border: 1px solid var(--line, rgba(255, 255, 255, .08));
+  color: var(--ink-2);
+  background: var(--bg-2);
+  border: 1px solid var(--line);
   padding: 4px 8px;
   border-radius: 6px;
 }
@@ -236,7 +236,7 @@
 .douban-card .douban-card__credits p {
   margin: 0;
   font: 13px/1.5 var(--font-sans, system-ui, sans-serif);
-  color: var(--ink-2, rgba(255, 255, 255, .72));
+  color: var(--ink-2);
   display: flex;
   gap: 8px;
   min-width: 0;
@@ -250,7 +250,7 @@
 .douban-card__role {
   flex: 0 0 auto;
   font-size: 11px;
-  color: var(--ink-3, rgba(255, 255, 255, .48));
+  color: var(--ink-3);
   letter-spacing: .04em;
   padding-top: 2px;
 }
@@ -258,7 +258,7 @@
 .douban-card .douban-card__synopsis {
   margin: 10px 0 0;
   font: 13px/1.6 var(--font-sans, system-ui, sans-serif);
-  color: var(--ink-2, rgba(255, 255, 255, .72));
+  color: var(--ink-2);
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
@@ -298,7 +298,7 @@
   display: block;
   margin: 6px 0 0;
   font: 400 9px/1.35 var(--font-sans, system-ui, sans-serif);
-  color: var(--ink-3, rgba(255, 255, 255, .48));
+  color: var(--ink-3);
   overflow-wrap: anywhere;
 }
 /* No id means no destination: the card is rendered as a block instead of an
@@ -318,7 +318,7 @@
 .douban-card--static:hover {
   transform: none;
   box-shadow: none;
-  border-color: var(--line, rgba(255, 255, 255, .08));
+  border-color: var(--line);
 }
 
 .douban-card--static:hover::before {
@@ -334,7 +334,7 @@
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  color: var(--ink-3, rgba(255, 255, 255, .48));
+  color: var(--ink-3);
   transition: color .2s ease, transform .2s ease, background .2s ease;
 }
 

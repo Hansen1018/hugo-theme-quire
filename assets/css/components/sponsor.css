@@ -14,12 +14,8 @@
   max-width: 380px;
   border: 1px solid var(--line);
   border-radius: var(--radius-xl);
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.025), rgba(255, 255, 255, 0.008)),
-    var(--bg-1);
-  box-shadow:
-    0 30px 60px -30px rgba(0, 0, 0, .55),
-    inset 0 1px 0 rgba(255, 255, 255, .04);
+  background: var(--card);
+  box-shadow: var(--glass-shadow);
 }
 
 /* Hide radios but keep them focusable for keyboard a11y */
@@ -42,7 +38,7 @@
   padding: 4px;
   border: 1px solid var(--line);
   border-radius: 999px;
-  background: rgba(255, 255, 255, .025);
+  background: var(--secondary);
 }
 
 .sponsor__tab {
@@ -113,8 +109,8 @@
 .sponsor__radio--alipay:checked ~ .sponsor__tabs .sponsor__tab[for$="-alipay"],
 .sponsor__radio--kofi:checked   ~ .sponsor__tabs .sponsor__tab[for$="-kofi"] {
   color: var(--ink-1);
-  background: rgba(34, 211, 238, .12);
-  box-shadow: inset 0 0 0 1px rgba(34, 211, 238, .35);
+  background: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--border);
   opacity: 1;
 }
 
@@ -193,36 +189,6 @@
   color: var(--ink-2);
   line-height: 1.55;
 }
-
-/* ---- Light theme overrides ---- */
-html[data-theme=light] .sponsor {
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, .82), rgba(255, 255, 255, .62)),
-    #f8fafc;
-  border-color: rgba(15, 23, 42, .1);
-  box-shadow:
-    0 30px 60px -30px rgba(15, 23, 42, .18),
-    inset 0 1px 0 rgba(255, 255, 255, .8);
-}
-
-html[data-theme=light] .sponsor__tabs {
-  background: rgba(15, 23, 42, .04);
-  border-color: rgba(15, 23, 42, .08);
-}
-
-html[data-theme=light] .sponsor__tab { color: rgba(15, 23, 42, .66); }
-html[data-theme=light] .sponsor__tab:hover { color: rgba(15, 23, 42, .92); }
-
-html[data-theme=light] .sponsor__radio--wechat:checked ~ .sponsor__tabs .sponsor__tab[for$="-wechat"],
-html[data-theme=light] .sponsor__radio--alipay:checked ~ .sponsor__tabs .sponsor__tab[for$="-alipay"],
-html[data-theme=light] .sponsor__radio--kofi:checked   ~ .sponsor__tabs .sponsor__tab[for$="-kofi"] {
-  color: rgba(15, 23, 42, .96);
-  background: rgba(34, 211, 238, .12);
-  box-shadow: inset 0 0 0 1px rgba(34, 211, 238, .4);
-}
-
-html[data-theme=light] .sponsor__hint { color: rgba(15, 23, 42, .6); }
-html[data-theme=light] .sponsor__foot { color: rgba(15, 23, 42, .66); }
 
 /* ---- Responsive ---- */
 @media (max-width: 520px) {
