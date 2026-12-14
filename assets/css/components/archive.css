@@ -31,7 +31,7 @@
 .archive-year__head h2 { margin: 0; font-size: 24px; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
 .archive-year__count { color: var(--ink-3); font: 11px var(--font-mono); }
 .archive-year__list { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--card); }
-.archive-row { display: flex; align-items: baseline; gap: 14px; padding: 13px 18px; border-bottom: 1px solid var(--line); color: var(--ink-1); transition: background .2s ease; }
+.archive-row { display: flex; align-items: baseline; gap: 14px; padding: 13px 18px; border-bottom: 1px dashed var(--line); color: var(--ink-1); transition: background .2s ease; }
 .archive-row:last-child { border-bottom: 0; }
 .archive-row:hover { background: var(--accent); }
 .archive-row__date { flex: 0 0 auto; min-width: 44px; color: var(--ink-3); font: 11px var(--font-mono); font-variant-numeric: tabular-nums; }
