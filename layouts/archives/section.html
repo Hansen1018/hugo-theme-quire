@@ -1,0 +1,137 @@
+{{ define "main" }}
+{{ $pages := .RegularPagesRecursive.ByDate.Reverse }}
+{{ $yearGroups := where ($pages.GroupByDate "2006") "Key" "!=" "0001" }}
+{{ $tax := site.Taxonomies }}
+{{ $tagCount := 0 }}
+{{ if $tax }}{{ $tagCount = len $tax.tags }}{{ end }}
+<section class="page-hero">
+  <div class="breadcrumbs"><a href="{{ site.Home.RelPermalink }}">首页</a><span>/</span><span>{{ .Title }}</span></div>
+  <span class="eyebrow">Writing Archive</span>
+  <h1>{{ .Title }}</h1>
+  <p>{{ .Description | default "所有文章，按年份归档。" }}</p>
+  <div class="page-hero__stats">
+    <span>{{ len $pages }} 篇文章</span>
+    <span>{{ if $tax }}{{ len $tax.categories }}{{ else }}0{{ end }} 个分类</span>
+    <span>{{ $tagCount }} 个标签</span>
+    <span>{{ len $yearGroups }} 个年份</span>
+  </div>
+</section>
+
+<section class="section section--compact" data-reveal data-archive-board>
+  {{ if $pages }}
+    <div class="archive-filters">
+      <button class="archive-filter-toggle" type="button" data-filter-toggle aria-expanded="false" aria-controls="archive-filter-panel">
+        <span>筛选文章（标签 / 年份）</span><span aria-hidden="true">▾</span>
+      </button>
+      <div class="archive-filter-panel" id="archive-filter-panel" data-filter-panel>
+        <div class="archive-filter-row">
+          <span class="archive-filter-label">标签</span>
+          <div class="archive-filter-chips" data-tag-filter>
+            <button type="button" class="archive-pill is-active" data-tag="all">全部<span class="archive-pill__count">{{ len $pages }}</span></button>
+            {{ range $tax.tags.ByCount }}
+              <button type="button" class="archive-pill" data-tag="{{ .Page.Data.Term }}"><span class="archive-pill__hash">#</span>{{ .Page.Data.Term }}<span class="archive-pill__count">{{ .Count }}</span></button>
+            {{ end }}
+          </div>
+        </div>
+        <div class="archive-filter-row">
+          <span class="archive-filter-label">年份</span>
+          <div class="archive-filter-chips" data-year-filter>
+            <button type="button" class="archive-pill is-active" data-year="all">全部</button>
+            {{ range sort $yearGroups "Key" "desc" }}
+              <button type="button" class="archive-pill" data-year="{{ .Key }}">{{ .Key }} 年<span class="archive-pill__count">{{ len .Pages }}</span></button>
+            {{ end }}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="archive-empty" data-archive-empty hidden>
+      <strong>没有符合条件的文章</strong>
+      <p>换一个标签或年份试试。</p>
+      <button type="button" class="button button--ghost" data-filter-clear>查看全部文章</button>
+    </div>
+
+    <div class="archive-years" data-archive-years>
+      {{ range sort $yearGroups "Key" "desc" }}
+      <section class="archive-year" data-year="{{ .Key }}">
+        <header class="archive-year__head">
+          <h2>{{ .Key }}</h2>
+          <span class="archive-year__count" data-year-count>{{ len .Pages }} 篇</span>
+        </header>
+        <div class="archive-year__list">
+          {{ range .Pages }}
+          <a class="archive-row" href="{{ .RelPermalink }}" data-tags="{{ range .GetTerms "tags" }}{{ .Data.Term }}|{{ end }}">
+            <time class="archive-row__date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "01/02" }}</time>
+            <span class="archive-row__title">{{ .LinkTitle }}</span>
+            <span class="archive-row__cat">{{ with .GetTerms "categories" }}{{ (index . 0).LinkTitle }}{{ end }}</span>
+            <span class="archive-row__arrow" aria-hidden="true">›</span>
+          </a>
+          {{ end }}
+        </div>
+      </section>
+      {{ end }}
+    </div>
+  {{ else }}
+    <div class="empty-state"><strong>暂无文章</strong><p>内容发布后会显示在这里。</p></div>
+  {{ end }}
+</section>
+
+<script>
+(function () {
+  var board = document.querySelector('[data-archive-board]');
+  if (!board) return;
+  var tagButtons = board.querySelectorAll('[data-tag-filter] .archive-pill');
+  var yearButtons = board.querySelectorAll('[data-year-filter] .archive-pill');
+  var years = board.querySelectorAll('.archive-year');
+  var empty = board.querySelector('[data-archive-empty]');
+  var state = { tag: 'all', year: 'all' };
+  function apply() {
+    var total = 0;
+    years.forEach(function (section) {
+      var yearHidden = state.year !== 'all' && section.getAttribute('data-year') !== state.year;
+      var rows = section.querySelectorAll('.archive-row');
+      var visible = 0;
+      rows.forEach(function (row) {
+        var tags = row.getAttribute('data-tags') || '';
+        var matchTag = state.tag === 'all' || tags.indexOf(state.tag + '|') !== -1;
+        var hide = yearHidden || !matchTag;
+        row.hidden = hide;
+        if (!hide) visible++;
+      });
+      section.hidden = visible === 0;
+      var count = section.querySelector('[data-year-count]');
+      if (count) count.textContent = visible + ' 篇';
+      total += visible;
+    });
+    if (empty) empty.hidden = total !== 0;
+  }
+  tagButtons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.tag = btn.getAttribute('data-tag');
+      tagButtons.forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+      apply();
+    });
+  });
+  yearButtons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.year = btn.getAttribute('data-year');
+      yearButtons.forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+      apply();
+    });
+  });
+  var clearBtn = board.querySelector('[data-filter-clear]');
+  if (clearBtn) clearBtn.addEventListener('click', function () {
+    state = { tag: 'all', year: 'all' };
+    tagButtons.forEach(function (b) { b.classList.toggle('is-active', b.getAttribute('data-tag') === 'all'); });
+    yearButtons.forEach(function (b) { b.classList.toggle('is-active', b.getAttribute('data-year') === 'all'); });
+    apply();
+  });
+  var toggle = board.querySelector('[data-filter-toggle]');
+  var panel = board.querySelector('[data-filter-panel]');
+  if (toggle && panel) toggle.addEventListener('click', function () {
+    var open = panel.classList.toggle('is-open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+})();
+</script>
+{{ end }}
