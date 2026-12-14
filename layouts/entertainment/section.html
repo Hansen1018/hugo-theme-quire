@@ -59,23 +59,34 @@
     <button type="button" class="button button--ghost" data-filter-clear>查看全部</button>
   </div>
 
-  <div class="media-grid" data-ent-grid>
-    {{ range $items }}
-    <article class="media-card" data-type="{{ .type }}" data-year="{{ .year }}">
-      <a class="media-card__cover" href="{{ .link }}" target="_blank" rel="noopener noreferrer">
-        <img src="{{ .cover }}" alt="{{ .name }} 封面" loading="lazy" decoding="async">
-        {{ if and .rating (gt (float .rating) 0) }}<span class="media-card__rating">★ {{ printf "%.1f" (float .rating) }}</span>{{ end }}
-      </a>
-      <div class="media-card__body">
-        <a class="media-card__title" href="{{ .link }}" target="_blank" rel="noopener noreferrer">{{ .name }}</a>
-        <p class="media-card__meta">
-          <span>{{ index $typeNames .type | default .type }}</span>
-          {{ if .year }}<span>{{ .year }}</span>{{ end }}
-        </p>
-      </div>
-    </article>
-    {{ end }}
-  </div>
+  {{ $orderedTypes := slice }}
+  {{ range (slice "movie" "tv" "book" "music") }}{{ if in $types . }}{{ $orderedTypes = $orderedTypes | append . }}{{ end }}{{ end }}
+  {{ range $types }}{{ if not (in (slice "movie" "tv" "book" "music") .) }}{{ $orderedTypes = $orderedTypes | append . }}{{ end }}{{ end }}
+  {{ range $orderedTypes }}
+  {{ $t := . }}
+  {{ $typeItems := where $items "type" $t }}
+  <section class="media-section" data-media-section data-type="{{ $t }}">
+    <header class="media-section__head">
+      <h2>{{ index $typeNames $t | default $t }}<span class="media-section__count">{{ len $typeItems }}</span></h2>
+    </header>
+    <div class="media-grid">
+      {{ range $typeItems }}
+      <article class="media-card" data-type="{{ .type }}" data-year="{{ .year }}">
+        <a class="media-card__cover" href="{{ .link }}" target="_blank" rel="noopener noreferrer">
+          <img src="{{ .cover }}" alt="{{ .name }} 封面" loading="lazy" decoding="async">
+          {{ if and .rating (gt (float .rating) 0) }}<span class="media-card__rating">★ {{ printf "%.1f" (float .rating) }}</span>{{ end }}
+        </a>
+        <div class="media-card__body">
+          <a class="media-card__title" href="{{ .link }}" target="_blank" rel="noopener noreferrer">{{ .name }}</a>
+          <p class="media-card__meta">
+            {{ if .year }}<span>{{ .year }}</span>{{ end }}
+          </p>
+        </div>
+      </article>
+      {{ end }}
+    </div>
+  </section>
+  {{ end }}
 </section>
 
 <script>
@@ -87,6 +98,7 @@
   var yearButtons = root.querySelectorAll('[data-year-filter] .archive-pill');
   var empty = root.querySelector('[data-ent-empty]');
   var state = { type: 'all', year: 'all' };
+  var sections = Array.prototype.slice.call(root.querySelectorAll('[data-media-section]'));
   function apply() {
     var n = 0;
     cards.forEach(function (card) {
@@ -94,6 +106,10 @@
                  (state.year !== 'all' && card.getAttribute('data-year') !== state.year);
       card.hidden = hide;
       if (!hide) n++;
+    });
+    sections.forEach(function (section) {
+      var visible = Array.prototype.slice.call(section.querySelectorAll('.media-card')).some(function (c) { return !c.hidden; });
+      section.hidden = !visible;
     });
     if (empty) empty.hidden = n !== 0;
   }

@@ -14,3 +14,8 @@
 @media (max-width: 640px) {
   .media-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 14px; }
 }
+
+.media-section + .media-section { margin-top: 44px; }
+.media-section__head { display: flex; align-items: center; margin-bottom: 16px; }
+.media-section__head h2 { display: inline-flex; align-items: center; gap: 10px; margin: 0; font-size: 22px; letter-spacing: -.02em; }
+.media-section__count { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 7px; border-radius: 999px; background: var(--secondary); color: var(--ink-3); font: 11px var(--font-mono); }
