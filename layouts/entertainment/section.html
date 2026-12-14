@@ -64,17 +64,14 @@
     <article class="media-card" data-type="{{ .type }}" data-year="{{ .year }}">
       <a class="media-card__cover" href="{{ .link }}" target="_blank" rel="noopener noreferrer">
         <img src="{{ .cover }}" alt="{{ .name }} 封面" loading="lazy" decoding="async">
+        {{ if and .rating (gt (float .rating) 0) }}<span class="media-card__rating">★ {{ printf "%.1f" (float .rating) }}</span>{{ end }}
       </a>
       <div class="media-card__body">
         <a class="media-card__title" href="{{ .link }}" target="_blank" rel="noopener noreferrer">{{ .name }}</a>
         <p class="media-card__meta">
           <span>{{ index $typeNames .type | default .type }}</span>
           {{ if .year }}<span>{{ .year }}</span>{{ end }}
-          {{ if and .rating (gt (float .rating) 0) }}<span class="media-card__rating">★ {{ printf "%.1f" (float .rating) }}</span>{{ end }}
         </p>
-        {{ with .postUrl }}
-        <a class="media-card__post" href="{{ . }}">阅读博文 <span aria-hidden="true">→</span></a>
-        {{ end }}
       </div>
     </article>
     {{ end }}
