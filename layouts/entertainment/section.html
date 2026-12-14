@@ -1,0 +1,135 @@
+{{ define "main" }}
+{{ $items := partialCached "entertainment-items.html" . "global" }}
+{{ if $items }}
+{{ $typeNames := dict "movie" "电影" "book" "书籍" "music" "音乐" "tv" "剧集" }}
+{{ $types := slice }}
+{{ $years := slice }}
+{{ range $items }}
+  {{ $t := .type }}
+  {{ if not (in $types $t) }}{{ $types = $types | append $t }}{{ end }}
+  {{ $y := printf "%v" .year }}
+  {{ if and $y (ne $y "0") (ne $y "<nil>") (not (in $years $y)) }}{{ $years = $years | append $y }}{{ end }}
+{{ end }}
+{{ $years = sort $years "value" "desc" }}
+<section class="page-hero">
+  <div class="breadcrumbs"><a href="{{ site.Home.RelPermalink }}">首页</a><span>/</span><span>{{ .Title }}</span></div>
+  <span class="eyebrow">Entertainment</span>
+  <h1>{{ .Title }}</h1>
+  <p>{{ .Description | default "看过的电影、读过的书。记录与它们有关的事。" }}</p>
+  <div class="page-hero__stats">
+    <span>{{ len $items }} 部作品</span>
+    <span>{{ len $types }} 种类型</span>
+    <span>{{ len $years }} 个年份</span>
+  </div>
+</section>
+
+<section class="section section--compact" data-reveal data-entertainment>
+  <div class="archive-filters">
+    <button class="archive-filter-toggle" type="button" data-filter-toggle aria-expanded="false" aria-controls="ent-filter-panel">
+      <span>筛选（类型 / 年份）</span><span aria-hidden="true">▾</span>
+    </button>
+    <div class="archive-filter-panel" id="ent-filter-panel" data-filter-panel>
+      <div class="archive-filter-row">
+        <span class="archive-filter-label">类型</span>
+        <div class="archive-filter-chips" data-type-filter>
+          <button type="button" class="archive-pill is-active" data-type="all">全部<span class="archive-pill__count">{{ len $items }}</span></button>
+          {{ range $types }}
+            {{ $t := . }}
+            {{ $c := 0 }}
+            {{ range $items }}{{ if eq .type $t }}{{ $c = add $c 1 }}{{ end }}{{ end }}
+            <button type="button" class="archive-pill" data-type="{{ . }}">{{ index $typeNames . | default . }}<span class="archive-pill__count">{{ $c }}</span></button>
+          {{ end }}
+        </div>
+      </div>
+      <div class="archive-filter-row">
+        <span class="archive-filter-label">年份</span>
+        <div class="archive-filter-chips" data-year-filter>
+          <button type="button" class="archive-pill is-active" data-year="all">全部</button>
+          {{ range $years }}
+            <button type="button" class="archive-pill" data-year="{{ . }}">{{ . }} 年</button>
+          {{ end }}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="archive-empty" data-ent-empty hidden>
+    <strong>没有符合条件的记录</strong>
+    <p>换一个类型或年份试试。</p>
+    <button type="button" class="button button--ghost" data-filter-clear>查看全部</button>
+  </div>
+
+  <div class="media-grid" data-ent-grid>
+    {{ range $items }}
+    <article class="media-card" data-type="{{ .type }}" data-year="{{ .year }}">
+      <a class="media-card__cover" href="{{ .link }}" target="_blank" rel="noopener noreferrer">
+        <img src="{{ .cover }}" alt="{{ .name }} 封面" loading="lazy" decoding="async">
+      </a>
+      <div class="media-card__body">
+        <a class="media-card__title" href="{{ .link }}" target="_blank" rel="noopener noreferrer">{{ .name }}</a>
+        <p class="media-card__meta">
+          <span>{{ index $typeNames .type | default .type }}</span>
+          {{ if .year }}<span>{{ .year }}</span>{{ end }}
+          {{ if and .rating (gt (float .rating) 0) }}<span class="media-card__rating">★ {{ printf "%.1f" (float .rating) }}</span>{{ end }}
+        </p>
+        {{ with .postUrl }}
+        <a class="media-card__post" href="{{ . }}">阅读博文 <span aria-hidden="true">→</span></a>
+        {{ end }}
+      </div>
+    </article>
+    {{ end }}
+  </div>
+</section>
+
+<script>
+(function () {
+  var root = document.querySelector('[data-entertainment]');
+  if (!root) return;
+  var cards = Array.prototype.slice.call(root.querySelectorAll('.media-card'));
+  var typeButtons = root.querySelectorAll('[data-type-filter] .archive-pill');
+  var yearButtons = root.querySelectorAll('[data-year-filter] .archive-pill');
+  var empty = root.querySelector('[data-ent-empty]');
+  var state = { type: 'all', year: 'all' };
+  function apply() {
+    var n = 0;
+    cards.forEach(function (card) {
+      var hide = (state.type !== 'all' && card.getAttribute('data-type') !== state.type) ||
+                 (state.year !== 'all' && card.getAttribute('data-year') !== state.year);
+      card.hidden = hide;
+      if (!hide) n++;
+    });
+    if (empty) empty.hidden = n !== 0;
+  }
+  typeButtons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.type = btn.getAttribute('data-type');
+      typeButtons.forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+      apply();
+    });
+  });
+  yearButtons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.year = btn.getAttribute('data-year');
+      yearButtons.forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+      apply();
+    });
+  });
+  var clear = root.querySelector('[data-filter-clear]');
+  if (clear) clear.addEventListener('click', function () {
+    state = { type: 'all', year: 'all' };
+    typeButtons.forEach(function (b) { b.classList.toggle('is-active', b.getAttribute('data-type') === 'all'); });
+    yearButtons.forEach(function (b) { b.classList.toggle('is-active', b.getAttribute('data-year') === 'all'); });
+    apply();
+  });
+  var toggle = root.querySelector('[data-filter-toggle]');
+  var panel = root.querySelector('[data-filter-panel]');
+  if (toggle && panel) toggle.addEventListener('click', function () {
+    var open = panel.classList.toggle('is-open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+})();
+</script>
+{{ else }}
+<div class="section"><div class="empty-state"></div></div>
+{{ end }}
+{{ end }}

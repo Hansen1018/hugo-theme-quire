@@ -1,9 +1,14 @@
 {{ define "main" }}
 {{ $pages := .RegularPagesRecursive.ByDate.Reverse }}
 {{ $yearGroups := where ($pages.GroupByDate "2006") "Key" "!=" "0001" }}
-{{ $tax := site.Taxonomies }}
-{{ $tagCount := 0 }}
-{{ if $tax }}{{ $tagCount = len $tax.tags }}{{ end }}
+{{ $cats := slice }}
+{{ $tags := slice }}
+{{ range $pages }}{{ range .Params.categories }}{{ $cats = $cats | append . }}{{ end }}{{ range .Params.tags }}{{ $tags = $tags | append . }}{{ end }}{{ end }}
+{{ $cats = uniq $cats }}
+{{ $tags = uniq $tags }}
+{{ $tagRows := slice }}
+{{ range $tags }}{{ $tagRows = $tagRows | append (dict "name" . "count" (len (where $pages "Params.tags" "intersect" (slice .)))) }}{{ end }}
+{{ $tagRows = sort $tagRows "count" "desc" }}
 <section class="page-hero">
   <div class="breadcrumbs"><a href="{{ site.Home.RelPermalink }}">首页</a><span>/</span><span>{{ .Title }}</span></div>
   <span class="eyebrow">Writing Archive</span>
@@ -11,8 +16,8 @@
   <p>{{ .Description | default "所有文章，按年份归档。" }}</p>
   <div class="page-hero__stats">
     <span>{{ len $pages }} 篇文章</span>
-    <span>{{ if $tax }}{{ len $tax.categories }}{{ else }}0{{ end }} 个分类</span>
-    <span>{{ $tagCount }} 个标签</span>
+    <span>{{ len $cats }} 个分类</span>
+    <span>{{ len $tags }} 个标签</span>
     <span>{{ len $yearGroups }} 个年份</span>
   </div>
 </section>
@@ -28,8 +33,8 @@
           <span class="archive-filter-label">标签</span>
           <div class="archive-filter-chips" data-tag-filter>
             <button type="button" class="archive-pill is-active" data-tag="all">全部<span class="archive-pill__count">{{ len $pages }}</span></button>
-            {{ range $tax.tags.ByCount }}
-              <button type="button" class="archive-pill" data-tag="{{ .Page.Data.Term }}"><span class="archive-pill__hash">#</span>{{ .Page.Data.Term }}<span class="archive-pill__count">{{ .Count }}</span></button>
+            {{ range $tagRows }}
+              <button type="button" class="archive-pill" data-tag="{{ .name }}"><span class="archive-pill__hash">#</span>{{ .name }}<span class="archive-pill__count">{{ .count }}</span></button>
             {{ end }}
           </div>
         </div>
@@ -60,10 +65,10 @@
         </header>
         <div class="archive-year__list">
           {{ range .Pages }}
-          <a class="archive-row" href="{{ .RelPermalink }}" data-tags="{{ range .GetTerms "tags" }}{{ .Data.Term }}|{{ end }}">
+          <a class="archive-row" href="{{ .RelPermalink }}" data-tags="{{ with .Params.tags }}{{ delimit . "|" }}|{{ end }}">
             <time class="archive-row__date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "01/02" }}</time>
             <span class="archive-row__title">{{ .LinkTitle }}</span>
-            <span class="archive-row__cat">{{ with .GetTerms "categories" }}{{ (index . 0).LinkTitle }}{{ end }}</span>
+            <span class="archive-row__cat">{{ with index .Params.categories 0 }}{{ . }}{{ end }}</span>
             <span class="archive-row__arrow" aria-hidden="true">›</span>
           </a>
           {{ end }}
