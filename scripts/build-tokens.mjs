@@ -1,12 +1,12 @@
 #!/usr/bin/env node
-// scripts/build-tokens.mjs — quire side of the shared palette.
+// scripts/build-tokens.mjs — Quire side of the shared palette.
 //
 //   node scripts/build-tokens.mjs           write assets/css/components/tokens.generated.css
 //   node scripts/build-tokens.mjs --check   fail if the generated file is stale
 //
-// tokens.json must stay in sync with hansen-web/tokens.json (same palette,
-// plus themeOnly for the blog's own semantic tokens). The sha256 of the source
-// is embedded in the header, so drift in either direction is visible.
+// tokens.json holds shadcn/ui semantic tokens. Legacy names that the component
+// stylesheets still read (--bg-0, --ink-1, --glass-bg, --accent-1 ...) are
+// emitted as aliases so one palette drives every surface.
 
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -18,67 +18,79 @@ const TOKENS = path.join(ROOT, 'tokens.json');
 const TARGET = path.join(ROOT, 'assets/css/components/tokens.generated.css');
 const CHECK = process.argv.includes('--check');
 
-const DARK_COLOR_ORDER = [
-  'bg-0', 'bg-1', 'bg-2',
-  'ink-1', 'ink-2', 'ink-3', 'ink-4',
-  'line', 'line-strong',
-  'glass-bg', 'glass-bg-hover', 'glass-border',
-  'accent-1', 'accent-1-soft', 'accent-2', 'accent-2-glow', 'accent-3',
-  'accent-success', 'accent-success-glow',
-];
-const LIGHT_COLOR_ORDER = [
-  'bg-0', 'bg-1', 'bg-2',
-  'ink-1', 'ink-2', 'ink-3', 'ink-4',
-  'line', 'line-strong', 'line-stronger',
-  'glass-bg', 'glass-bg-hover', 'glass-border',
+const SEMANTIC_ORDER = [
+  'background', 'foreground',
+  'card', 'card-foreground',
+  'popover', 'popover-foreground',
+  'primary', 'primary-foreground',
+  'secondary', 'secondary-foreground',
+  'muted', 'muted-foreground',
+  'accent', 'accent-foreground',
+  'destructive',
+  'border', 'input', 'ring',
 ];
 
 const raw = await fs.readFile(TOKENS, 'utf8');
 const tokens = JSON.parse(raw);
 const hash = crypto.createHash('sha256').update(raw).digest('hex');
-const line = (name, value) => '  --' + name + ': ' + value + ';';
+
+const decl = (name, value) => '  --' + name + ': ' + value + ';';
 const block = (selector, lines) => selector + ' {\n' + lines.join('\n') + '\n}';
 
-function darkBlock() {
+function blockFor(mode) {
+  const s = tokens.shadcn[mode];
   const out = [];
-  for (const key of DARK_COLOR_ORDER) if (tokens.color.dark[key]) out.push(line(key, tokens.color.dark[key]));
+  for (const key of SEMANTIC_ORDER) out.push(decl(key, s[key]));
   out.push('');
-  out.push(line('glass-shadow', tokens.shadow.dark['glass-shadow']));
+  out.push(decl('radius', tokens.radius.base));
+  out.push(decl('radius-sm', tokens.radius.sm));
+  out.push(decl('radius-md', tokens.radius.md));
+  out.push(decl('radius-lg', tokens.radius.lg));
+  out.push(decl('radius-xl', tokens.radius.xl));
   out.push('');
-  out.push(line('accent-grad', tokens.gradient['accent-grad']));
-  out.push(line('accent-grad-soft', tokens.gradient['accent-grad-soft']));
-  out.push(line('accent-soft', tokens.gradient['accent-soft']));
+  out.push(decl('font-sans', tokens.font.sans));
+  out.push(decl('font-mono', tokens.font.mono));
+  for (const [k, v] of Object.entries(tokens.geometry)) out.push(decl(k, v));
   out.push('');
-  out.push(line('font-sans', tokens.font.sans));
-  out.push(line('font-mono', tokens.font.mono));
+  out.push('  /* Theme-only semantic tokens (status, likes, alerts). */');
+  for (const [k, v] of Object.entries(tokens.themeOnly[mode])) out.push(decl(k, v));
   out.push('');
-  for (const [k, v] of Object.entries(tokens.radius)) out.push(line('radius-' + k, v));
-  for (const [k, v] of Object.entries(tokens.geometry)) out.push(line(k, v));
+  out.push('  /* Legacy aliases — component stylesheets read these names. */');
+  out.push(decl('bg-0', 'var(--background)'));
+  out.push(decl('bg-1', 'var(--card)'));
+  out.push(decl('bg-2', 'var(--muted)'));
+  out.push(decl('ink-1', 'var(--foreground)'));
+  out.push(decl('ink-2', 'var(--muted-foreground)'));
+  out.push(decl('ink-3', 'var(--muted-foreground)'));
+  out.push(decl('ink-4', 'color-mix(in oklab, var(--foreground) 35%, transparent)'));
+  out.push(decl('line', 'var(--border)'));
+  out.push(decl('line-strong', 'var(--input)'));
+  out.push(decl('line-stronger', 'var(--input)'));
+  out.push(decl('glass-bg', 'var(--card)'));
+  out.push(decl('glass-bg-hover', 'var(--secondary)'));
+  out.push(decl('glass-border', 'var(--border)'));
+  out.push(decl('glass-shadow', '0 1px 2px 0 color-mix(in oklab, var(--foreground) 6%, transparent)'));
+  out.push(decl('accent-1', 'var(--primary)'));
+  out.push(decl('accent-1-soft', 'var(--muted-foreground)'));
+  out.push(decl('accent-2', 'var(--muted-foreground)'));
+  out.push(decl('accent-2-glow', 'transparent'));
+  out.push(decl('accent-3', 'var(--muted-foreground)'));
+  out.push(decl('accent-grad', 'var(--primary)'));
+  out.push(decl('accent-grad-soft', 'var(--secondary)'));
+  out.push(decl('accent-soft', 'var(--secondary)'));
+  out.push(decl('accent-success', 'var(--status-online)'));
+  out.push(decl('accent-success-glow', 'var(--status-online-glow)'));
   out.push('');
-  for (const [k, v] of Object.entries(tokens.themeOnly.dark)) out.push(line(k, v));
-  out.push('');
-  out.push('  /* Breakpoint + z-index scales (previously declared outside :root, so they never applied). */');
-  out.push(line('bp-sm', '480px'));
-  out.push(line('bp-md', '760px'));
-  out.push(line('bp-lg', '980px'));
-  out.push(line('z-base', '0'));
-  out.push(line('z-content', '1'));
-  out.push(line('z-floating', '50'));
-  out.push(line('z-header', '80'));
-  out.push(line('z-skiplink', '200'));
-  return block(':root', out);
-}
-
-function lightBlock() {
-  const out = [];
-  for (const key of LIGHT_COLOR_ORDER) if (tokens.color.light[key]) out.push(line(key, tokens.color.light[key]));
-  out.push('');
-  out.push(line('glass-shadow', tokens.shadow.light['glass-shadow']));
-  out.push('');
-  out.push(line('accent-1-soft', 'var(--accent-1)'));
-  out.push('');
-  for (const [k, v] of Object.entries(tokens.themeOnly.light)) out.push(line(k, v));
-  return block('html[data-theme="light"]', out);
+  out.push('  /* Breakpoint + z-index scales. */');
+  out.push(decl('bp-sm', '480px'));
+  out.push(decl('bp-md', '760px'));
+  out.push(decl('bp-lg', '980px'));
+  out.push(decl('z-base', '0'));
+  out.push(decl('z-content', '1'));
+  out.push(decl('z-floating', '50'));
+  out.push(decl('z-header', '80'));
+  out.push(decl('z-skiplink', '200'));
+  return out;
 }
 
 const css = [
@@ -87,10 +99,10 @@ const css = [
   ' * tokens-sha256: ' + hash,
   ' */',
   '',
-  darkBlock(),
+  '/* Dark is the default surface; html[data-theme="light"] selects the light set. */',
+  block(':root', blockFor('dark')),
   '',
-  '/* Light-mode token overrides. Component-level light rules stay in theme-light.css. */',
-  lightBlock(),
+  block('html[data-theme="light"]', blockFor('light')),
   '',
 ].join('\n');
 
