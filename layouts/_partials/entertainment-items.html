@@ -9,7 +9,7 @@
     {{- with (findRE `id="[0-9]{5,12}"` $m) -}}
       {{- $id = replaceRE `^id="([0-9]+)"$` "$1" (index . 0) -}}
     {{- end -}}
-    {{- if and $id (not (isset $seen $id)) -}}
+    {{- if and $id (not (isset $seen $id)) (not (in (slice "1292052") $id)) -}}
       {{- $seen = merge $seen (dict $id true) -}}
       {{- $type := "movie" -}}
       {{- with (findRE `type="[a-zA-Z]+"` $m) -}}
