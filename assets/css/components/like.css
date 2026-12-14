@@ -20,15 +20,13 @@
   align-items: center;
   gap: 7px;
   padding: 7px 15px;
-  border: 1px solid var(--line, rgba(255, 255, 255, .12));
+  border: 1px solid var(--line);
   border-radius: 999px;
-  background: var(--glass-bg, rgba(255, 255, 255, .045));
-  color: var(--ink-2, rgba(255, 255, 255, .78));
+  background: var(--glass-bg);
+  color: var(--ink-2);
   cursor: pointer;
   font: 550 12px/1 var(--font-sans, system-ui, sans-serif);
   letter-spacing: 0;
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
   transition:
     background .25s ease,
     border-color .25s ease,
@@ -38,42 +36,26 @@
   -webkit-tap-highlight-color: transparent;
 }
 .action-btn:hover {
-  background: var(--glass-bg-hover, rgba(255, 255, 255, .085));
-  border-color: var(--line-strong, rgba(255, 255, 255, .22));
-  color: var(--ink-1, rgba(255, 255, 255, .96));
+  background: var(--glass-bg-hover);
+  border-color: var(--line-strong);
+  color: var(--ink-1);
   transform: translateY(-1px);
 }
 .action-btn:active { transform: translateY(0) scale(.98); }
 .action-btn:focus-visible {
-  outline: 2px solid var(--accent-2, #22d3ee);
+  outline: 2px solid var(--accent-2);
   outline-offset: 2px;
 }
 
 /* Light theme: dark-on-light glass tint */
-html[data-theme=light] .action-btn {
-  background: rgba(15, 23, 42, .04);
-  border-color: rgba(15, 23, 42, .12);
-  color: rgba(15, 23, 42, .7);
-}
-html[data-theme=light] .action-btn:hover {
-  background: rgba(15, 23, 42, .07);
-  border-color: rgba(15, 23, 42, .2);
-  color: rgba(15, 23, 42, .92);
-}
 
 /* Support-link modifier — cyan accent on hover, anchors to /about/#支持我 */
 .action-btn--support { text-decoration: none; cursor: pointer; }
 .action-btn--support:hover {
-  color: var(--accent-2, #22d3ee);
-  border-color: var(--accent-2, #22d3ee);
-  background: rgba(34, 211, 238, .12);
+  color: var(--accent-foreground);
+  border-color: var(--border);
+  background: var(--accent);
 }
-html[data-theme=light] .action-btn--support:hover {
-  color: var(--accent-2, #22d3ee);
-  border-color: var(--accent-2, #22d3ee);
-  background: rgba(34, 211, 238, .14);
-}
-
 /* Like-specific bits — only the actual button keeps .like-btn.
    .is-liked is the permanent "already liked" state (one-way, no un-like). */
 .action-btn .like-icon { display: inline-flex; flex: 0 0 auto; transition: transform .35s cubic-bezier(.22, 1, .36, 1); }
@@ -90,12 +72,12 @@ html[data-theme=light] .action-btn--support:hover {
 .like-btn.is-liked {
   cursor: not-allowed;
   color: #ff6b8a;
-  border-color: rgba(255, 107, 138, .4);
-  background: rgba(255, 107, 138, .1);
+  border-color: #ff6b8a;
+  background: color-mix(in oklab, #ff6b8a 12%, var(--card));
 }
 .action-btn.is-liked .like-icon path { fill: currentColor; stroke: currentColor; }
 .like-btn.is-liked:hover {
-  background: rgba(255, 107, 138, .14);
+  background: color-mix(in oklab, #ff5277 16%, var(--card));
   color: #ff5277;
   transform: none;
 }
