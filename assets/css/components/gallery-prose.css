@@ -1,0 +1,34 @@
+/* Reset render-image figure wrapper so it doesn't break .prose layout */
+.pswp-figure {
+  display: block;
+  margin: 0;
+}
+.pswp-figure > .pswp-inline {
+  display: block;
+  line-height: 0;
+  text-decoration: none;
+}
+.pswp-figure > .pswp-inline > img {
+  display: block;
+  margin: 2em auto;
+  max-width: 100%;
+  height: auto;
+}
+.pswp-figure > figcaption {
+  display: block;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--ink-3);
+  padding: 2px 10px 0;
+  margin: 0 auto 2em;
+}
+/* A captioned figure hands its bottom spacing to the caption, so the image
+   must drop the 2em bottom margin it needs when it stands alone. Scoped to
+   the --caption modifier rather than `:has(> figcaption)` so this carries
+   no browser-support assumption, matching the `.pswp-item--caption` pattern
+   already used by gallery.html. Without this the image's 2em margin and the
+   caption's padding would stack into a double gap. */
+.pswp-figure--caption > .pswp-inline > img {
+  margin-bottom: 0;
+}
