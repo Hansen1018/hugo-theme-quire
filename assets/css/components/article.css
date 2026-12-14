@@ -8,7 +8,7 @@
 .article-cover figcaption .cover-caption-pill { display: inline-block; padding: 5px 14px; background: #0a0a0a; border: 1px solid rgba(255,255,255,.08); border-radius: 999px; color: rgba(255,255,255,.85); }
 .article-deck { max-width: 680px; margin: auto; color: var(--ink-2); font-size: clamp(16px,2vw,19px); line-height: 1.7; }
 .tag-list--large { margin-top: 24px; }
-.tag-list--large a { padding: 5px 10px; font-size: 11px; }
+.tag-list--large a, .tag-list--large span { padding: 5px 10px; font-size: 11px; }
 .article-layout { display: grid; grid-template-columns: minmax(0,820px) 240px; justify-content: center; align-items: start; gap: 44px; overflow: hidden; }
 .article-main { min-width: 0; max-width: 100%; padding: clamp(28px,5vw,58px); border-radius: var(--radius-xl); overflow: hidden; }
 .prose { color: var(--foreground); font-size: 16px; line-height: 1.9; overflow-wrap: break-word; overflow-x: hidden; }
@@ -193,7 +193,7 @@ margin-right: 14px; align-self: center;
 flex: 0 0 auto;
 }
 
-.category-list a {
+.category-list a, .category-list span {
 border: 1px solid var(--border); background: var(--secondary); color: var(--foreground); border-radius: 999px;
 }
 

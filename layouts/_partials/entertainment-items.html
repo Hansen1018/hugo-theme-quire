@@ -1,0 +1,63 @@
+{{- $items := slice -}}
+{{- $seen := dict -}}
+{{- $sections := site.Params.mainSections | default (slice "archives") -}}
+{{- $pages := where site.RegularPages "Section" "in" $sections -}}
+{{- range $p := $pages -}}
+  {{- $matches := findRE `\{\{<\s*douban-card[^>]*>\}\}` $p.RawContent -}}
+  {{- range $m := $matches -}}
+    {{- $id := "" -}}
+    {{- with (findRE `id="[0-9]{5,12}"` $m) -}}
+      {{- $id = replaceRE `^id="([0-9]+)"$` "$1" (index . 0) -}}
+    {{- end -}}
+    {{- if and $id (not (isset $seen $id)) -}}
+      {{- $seen = merge $seen (dict $id true) -}}
+      {{- $type := "movie" -}}
+      {{- with (findRE `type="[a-zA-Z]+"` $m) -}}
+        {{- $t := replaceRE `^type="([a-zA-Z]+)"$` "$1" (index . 0) | lower -}}
+        {{- if in (slice "movie" "book" "music") $t -}}{{- $type = $t -}}{{- end -}}
+      {{- end -}}
+      {{- $douban := printf "https://%s.douban.com/subject/%s/" $type $id -}}
+      {{- $api := printf "https://neodb.social/api/catalog/fetch?url=%s" ($douban | urlquery) -}}
+      {{- $opts := dict "maxAge" "168h" "timeout" "10s" -}}
+      {{- $r := try (resources.GetRemote $api $opts) -}}
+      {{- if and $r (not $r.Err) -}}
+        {{- $parsed := try ($r.Value | transform.Unmarshal) -}}
+        {{- if and $parsed (not $parsed.Err) -}}
+          {{- $j := $parsed.Value -}}
+          {{- with $j.url -}}
+            {{- $apiPath := $j.api_url | default (printf "/api%s" .) -}}
+            {{- $itemURL := printf "https://neodb.social%s" $apiPath -}}
+            {{- $r2 := try (resources.GetRemote $itemURL $opts) -}}
+            {{- if and $r2 (not $r2.Err) -}}
+              {{- $parsed2 := try ($r2.Value | transform.Unmarshal) -}}
+              {{- if and $parsed2 (not $parsed2.Err) -}}
+                {{- $item := $parsed2.Value -}}
+                {{- $name := $item.display_title | default $item.title | default "" -}}
+                {{- $cn := "" -}}
+                {{- if reflect.IsSlice $item.localized_title -}}
+                  {{- range $item.localized_title -}}
+                    {{- if and (not $cn) (in (slice "zh-cn" "zh-hans" "zh") .lang) -}}{{- $cn = .text -}}{{- end -}}
+                  {{- end -}}
+                {{- end -}}
+                {{- with $cn -}}{{- $name = . -}}{{- else -}}{{- with $item.orig_title -}}{{- $name = . -}}{{- end -}}{{- end -}}
+                {{- with $item.cover_image_url -}}
+                  {{- $link := printf "https://neodb.social%s" $item.url -}}
+                  {{- $items = $items | append (dict "id" $id "type" ($item.category | default $type) "name" $name "year" $item.year "rating" $item.rating "cover" $item.cover_image_url "link" $link "postUrl" $p.RelPermalink "postTitle" $p.LinkTitle "date" ($p.Date.Format "2006-01-02")) -}}
+                {{- else -}}
+                  {{- warnf "ENT no cover id=%s" $id -}}
+                {{- end -}}
+              {{- else -}}
+                {{- warnf "ENT bad item json url=%s ct=%s" $itemURL (printf "%v" $r2.Value.MediaType) -}}
+              {{- end -}}
+            {{- end -}}
+          {{- end -}}
+        {{- else -}}
+          {{- warnf "ENT bad fetch json id=%s" $id -}}
+        {{- end -}}
+      {{- else -}}
+        {{- warnf "ENT fetch failed id=%s err=%v" $id (printf "%v" $r.Err) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return (sort $items "date" "desc") -}}

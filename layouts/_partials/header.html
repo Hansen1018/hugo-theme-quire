@@ -4,8 +4,11 @@
       <span class="brand__text">{{ site.Params.brand | default (printf "%s's Blog" site.Params.author) | default site.Title }}<span>.</span></span>
     </a>
     <nav class="main-nav" id="main-nav" aria-label="主导航">
+      {{ $mediaItems := partialCached "entertainment-items.html" . "global" }}
       {{ range site.Menus.main }}
+        {{ if and (in .URL "entertainment") (not $mediaItems) }}{{ else }}
         <a href="{{ .URL }}"{{ if $.IsMenuCurrent .Menu . }} class="is-active" aria-current="page"{{ end }}>{{ .Name }}</a>
+        {{ end }}
       {{ end }}
     </nav>
     <div class="header-actions">

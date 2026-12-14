@@ -21,13 +21,13 @@
       {{ if not .Date.IsZero }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>{{ end }}
       {{ if gt .WordCount 0 }}<span>{{ .ReadingTime }} 分钟阅读</span>{{ end }}
       {{ with .Params.views }}<span class="post-meta__views">{{ . }} 次阅读</span>{{ end }}
-      {{ with index .Params.categories 0 }}{{ $term := . | urlize }}{{ $termPage := $.Site.GetPage (printf "/categories/%s" $term) }}{{ $display := "" }}{{ if $termPage }}{{ $display = $termPage.Title }}{{ else }}{{ if eq $term "webdev" }}{{ $display = "建站" }}{{ end }}{{ end }}{{ if not $display }}{{ $display = $term }}{{ end }}<a href="{{ printf "/categories/%s/" $term | relURL }}">{{ $display }}</a>{{ end }}
+      {{ with index .Params.categories 0 }}{{ $term := . | urlize }}{{ $termPage := $.Site.GetPage (printf "/categories/%s" $term) }}{{ $display := "" }}{{ if $termPage }}{{ $display = $termPage.Title }}{{ else }}{{ if eq $term "webdev" }}{{ $display = "建站" }}{{ end }}{{ end }}{{ if not $display }}{{ $display = $term }}{{ end }}<span>{{ $display }}</span>{{ end }}
     </div>
     <h2><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></h2>
     <p>{{ .Description | default (.Summary | plainify | truncate 92) }}</p>
     <div class="post-card__foot">
       <div class="tag-list">
-        {{ range .Params.tags }}<a href="{{ printf "/tags/%s/" (. | urlize) | relURL }}">#{{ . }}</a>{{ end }}
+        {{ range .Params.tags }}<span>#{{ . }}</span>{{ end }}
       </div>
       <a class="read-link" href="{{ .RelPermalink }}">阅读全文 <span>→</span></a>
     </div>
