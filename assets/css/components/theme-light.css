@@ -2,6 +2,21 @@ html[data-theme="light"] { color-scheme: light; }
 html[data-theme="light"] body { background: var(--muted); }
 html[data-theme="light"] ::selection { background: var(--foreground); color: var(--background); }
 
+/* Code blocks stay on a dark surface in light mode. highlight.js (monokai)
+   and Chroma's default style paint light-on-dark tokens, and .prose pre
+   carries rgba(255,255,255,.83) text; on the light --muted block from the
+   token pass that made every code block nearly white-on-white. */
+html[data-theme="light"] .prose pre {
+  background: oklch(0.205 0 0) !important;
+  border-color: oklch(1 0 0 / 10%);
+}
+html[data-theme="light"] .copy-code {
+  background: oklch(0.269 0 0);
+  border-color: oklch(1 0 0 / 15%);
+  color: oklch(0.985 0 0);
+}
+html[data-theme="light"] .copy-code:hover { color: oklch(0.985 0 0); border-color: oklch(1 0 0 / 25%); }
+
 @supports not (background: color-mix(in srgb, red 50%, blue)) {
   /* Hue values match the light-mode `--alert-*-color` tokens above, and
      alpha (8%) matches the modern color-mix path's 8% tint. Exact visual
