@@ -6,7 +6,7 @@ homepage = 'https://github.com/Hansen1018/hugo-theme-quire'
 tags = ["blog", "gallery", "responsive", "minimal", "dark mode", "light mode", "photo gallery", "search", "shadcn", "design tokens", "reading"]
 features = [
   "responsive home / archive / category / tag / article / gallery / 404 layouts",
-  "aurora background, glassmorphism surfaces, full-bleed cover support",
+  "full-bleed cover support",
   "automatic light and dark mode with persistent manual switch",
   "PhotoSwipe-powered image gallery shortcode with CSS grid",
   "Open Graph, Twitter Card, canonical URL, JSON-LD metadata",

@@ -263,7 +263,6 @@ The component order is:
 
 1. `tokens.generated.css` — generated custom properties
 2. `reset.css`, `utilities.css`
-3. `aurora.css` — background canvas
 4. `header.css`, `home.css`, `page-hero.css`, `pagination.css`
 5. `gallery-prose.css`, `photoswipe.css`, `embeds.css`
 6. `term.css`, `article.css`, `friends.css`
