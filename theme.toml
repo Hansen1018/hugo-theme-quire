@@ -9,7 +9,8 @@ homepage = "https://github.com/Hansen1018/hugo-theme-quire"
 demosite = "https://blog.hansendong.top"
 tags = ["blog", "responsive", "minimal", "dark mode", "light mode", "search", "photo gallery", "reading", "design tokens", "shadcn"]
 features = [
-  "responsive home / archive / category / tag / article / gallery / 404 layouts",
+  "responsive home / archives (year groups + filters) / article / entertainment / friends / about / 404 layouts",
+  "entertainment shelf built from douban-card shortcodes via NeoDB, grouped by media type",
   "design tokens in tokens.json with a generator, shared with the companion site",
   "automatic light and dark mode with persistent manual switch",
   "client-side search powered by Hugo JSON output",

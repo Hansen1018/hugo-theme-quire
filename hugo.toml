@@ -3,7 +3,7 @@ license = 'GPL-3.0'
 licenselink = 'https://github.com/Hansen1018/hugo-theme-quire/blob/main/LICENSE'
 description = "A Hugo theme for long-form writing, built on design tokens: restrained neutral surfaces, automatic light and dark modes, search, galleries, reading-first typography."
 homepage = 'https://github.com/Hansen1018/hugo-theme-quire'
-tags = ["blog", "gallery", "responsive", "minimal", "dark mode", "light mode", "photo gallery", "search", "aurora", "glassmorphism", "reading"]
+tags = ["blog", "gallery", "responsive", "minimal", "dark mode", "light mode", "photo gallery", "search", "shadcn", "design tokens", "reading"]
 features = [
   "responsive home / archive / category / tag / article / gallery / 404 layouts",
   "aurora background, glassmorphism surfaces, full-bleed cover support",
