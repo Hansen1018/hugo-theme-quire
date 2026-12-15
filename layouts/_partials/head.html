@@ -5,20 +5,21 @@
   alphabetically and broke cascade order in commit 61b585f).
 
   Cascade order (must stay in sync with the slice below):
-    1. tokens (generated)  2. reset         3. utilities      4. aurora
-    5. header        6. home          7. page-hero      8. pagination
-    9. gallery-prose 10. photoswipe   11. embeds        12. term
-    13. article      14. friends      15. like          16. archive
-    17. toc          18. 404          19. search        20. footer
-    21. back-to-top  22. scroll-progress                23. responsive
-    24. motion       25. theme-light  26. gallery       27. douban-card
-    28. entertainment 29. sponsor
+    1. tokens.generated  2. reset  3. utilities
+    4. header  5. home  6. page-hero
+    7. pagination  8. gallery-prose  9. photoswipe
+    10. embeds  11. term  12. article
+    13. friends  14. like  15. archive
+    16. toc  17. 404  18. search
+    19. footer  20. back-to-top  21. scroll-progress
+    22. responsive  23. motion  24. theme-light
+    25. gallery  26. douban-card  27. entertainment
+    28. sponsor
 */}}
 {{ $components := slice
     (resources.Get "css/components/tokens.generated.css")
     (resources.Get "css/components/reset.css")
     (resources.Get "css/components/utilities.css")
-    (resources.Get "css/components/aurora.css")
     (resources.Get "css/components/header.css")
     (resources.Get "css/components/home.css")
     (resources.Get "css/components/page-hero.css")

@@ -265,7 +265,6 @@ node scripts/build-tokens.mjs --check # 生成文件过期时失败
 
 1. `tokens.generated.css` —— 生成的自定义属性
 2. `reset.css`、`utilities.css`
-3. `aurora.css` —— 背景画布
 4. `header.css`、`home.css`、`page-hero.css`、`pagination.css`
 5. `gallery-prose.css`、`photoswipe.css`、`embeds.css`
 6. `term.css`、`article.css`、`friends.css`
