@@ -26,8 +26,11 @@ const SEMANTIC_ORDER = [
   'secondary', 'secondary-foreground',
   'muted', 'muted-foreground',
   'accent', 'accent-foreground',
-  'destructive',
+  'destructive', 'destructive-foreground',
   'border', 'input', 'ring',
+  'surface', 'surface-foreground',
+  'code', 'code-foreground', 'code-highlight', 'code-number',
+  'selection', 'selection-foreground',
 ];
 
 const raw = await fs.readFile(TOKENS, 'utf8');
@@ -47,6 +50,9 @@ function blockFor(mode) {
   out.push(decl('radius-md', tokens.radius.md));
   out.push(decl('radius-lg', tokens.radius.lg));
   out.push(decl('radius-xl', tokens.radius.xl));
+  out.push(decl('radius-2xl', tokens.radius['2xl']));
+  out.push(decl('radius-3xl', tokens.radius['3xl']));
+  out.push(decl('radius-4xl', tokens.radius['4xl']));
   out.push('');
   out.push(decl('font-sans', tokens.font.sans));
   out.push(decl('font-mono', tokens.font.mono));

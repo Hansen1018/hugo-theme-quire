@@ -41,7 +41,7 @@
      palette overrides all five. This says it plainly so nobody reads
      "one override moves the whole set" and then wonders why the chip
      did not move. */
-  border-radius: var(--radius-xl);
+  border-radius: var(--radius-4xl);
   background: var(--card);
   border: 1px solid var(--border);
   box-shadow: 0 1px 2px 0 color-mix(in oklab, var(--foreground) 6%, transparent);
@@ -82,7 +82,7 @@
   height: auto;
   margin: 0;
   border: 0;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-3xl);
   object-fit: cover;
   background: var(--secondary);
   box-shadow: none;
@@ -91,7 +91,7 @@
 .douban-card__icon {
   width: 84px;
   height: 126px;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-2xl);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -176,7 +176,7 @@
   display: inline-flex;
   align-items: center;
   padding: 3px 8px;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-3xl);
   background: var(--secondary);
   border: 1px solid var(--border);
   white-space: nowrap;
@@ -204,7 +204,7 @@
   background: var(--secondary);
   border: 1px solid var(--border);
   padding: 4px 8px;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-3xl);
 }
 
 .douban-card__credits {

@@ -9,8 +9,8 @@
   width: 36px;
   height: 36px;
   padding: 0;
-  border: 1px solid var(--input);
-  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-4xl);
   background: var(--background);
   color: var(--foreground);
   box-shadow: 0 4px 12px color-mix(in oklab, var(--foreground) 10%, transparent);
@@ -26,13 +26,13 @@
   pointer-events: auto;
 }
 .back-to-top:hover {
-  background: var(--accent);
-  color: var(--accent-foreground);
+  background: var(--muted);
+  color: var(--foreground);
   border-color: var(--border);
 }
 .back-to-top:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 30%, transparent);
 }
 .back-to-top svg {
   width: 18px;

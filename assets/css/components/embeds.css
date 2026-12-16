@@ -17,7 +17,7 @@
   overflow: hidden;
   max-width: 100%;
   margin: 1.5rem 0;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-3xl);
   box-shadow: 0 2px 12px color-mix(in oklab, var(--foreground) 8%, transparent);
   background: #000;
 }

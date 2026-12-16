@@ -1,6 +1,6 @@
 .term-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }
-.term-card { display: grid; grid-template-columns: 1fr auto; gap: 10px; padding: 24px; border-radius: var(--radius-md); transition: border-color .15s ease,background-color .15s ease; }
-.term-card:hover { border-color: var(--ring); background: var(--accent); }
+.term-card { display: grid; grid-template-columns: 1fr auto; gap: 10px; padding: 24px; border-radius: var(--radius-4xl); transition: border-color .15s ease,background-color .15s ease; }
+.term-card:hover { border-color: var(--ring); background: var(--muted); }
 .term-card > span { font-size: 17px; font-weight: 600; }
 .term-card > strong { color: var(--muted-foreground); font: 24px var(--font-mono); }
 .term-card > small { color: var(--muted-foreground); font-size: 11px; }
