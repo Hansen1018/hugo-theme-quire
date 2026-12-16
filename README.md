@@ -7,7 +7,7 @@
 
 [![build](https://img.shields.io/github/actions/workflow/status/Hansen1018/hugo-theme-quire/ci.yml?branch=main&style=flat)](https://github.com/Hansen1018/hugo-theme-quire/actions/workflows/ci.yml) [![stars](https://img.shields.io/github/stars/Hansen1018/hugo-theme-quire?style=flat)](https://github.com/Hansen1018/hugo-theme-quire/stargazers) [![release](https://img.shields.io/github/release/Hansen1018/hugo-theme-quire?style=flat)](https://github.com/Hansen1018/hugo-theme-quire/releases) [![license](https://img.shields.io/badge/license-GPL--3.0-orange?style=flat)](https://github.com/Hansen1018/hugo-theme-quire/blob/main/LICENSE) [![telegram](https://img.shields.io/badge/telegram-Hansen1018-blue?style=flat)](https://t.me/Hansen1018)
 
-A Hugo theme for long-form writing, built on design tokens: restrained neutral surfaces, automatic light and dark modes, local search, galleries and reading-first typography.
+A Hugo theme for long-form writing, built on the shadcn/ui Luma style and design tokens: soft rounded geometry, neutral surfaces, automatic light and dark modes, local search, galleries and reading-first typography.
 
 *A quire is a gathering of folded sheets — the unit a book is sewn from.*
 
@@ -74,7 +74,8 @@ A Hugo theme for long-form writing, built on design tokens: restrained neutral s
 - Home, archives, article, entertainment, friends, about and 404 pages.
 - Archive board grouped by year, with tag and year chip filters. The filter collapses behind a toggle on mobile, and rows are separated with a dashed pattern.
 - Entertainment shelf built from the `douban-card` shortcodes used in your posts: titles, covers, years and ratings are resolved through NeoDB, grouped by media type and filterable by type and year. The nav entry hides itself when the shelf is empty.
-- Design tokens: shadcn/ui neutral semantic values live in `tokens.json` and are compiled into `assets/css/components/tokens.generated.css` by `scripts/build-tokens.mjs`. Legacy variable names used by the component stylesheets (`--bg-0`, `--ink-1`, `--glass-bg`, `--accent-*`) are emitted as aliases.
+- Design tokens: shadcn/ui Luma style semantic palette, radius scale through `--radius-4xl` (26px pill controls), and surface/code/selection tokens live in `tokens.json` and are compiled into `assets/css/components/tokens.generated.css` by `scripts/build-tokens.mjs`. Legacy variable names used by the component stylesheets (`--bg-0`, `--ink-1`, `--glass-bg`, `--accent-*`) are emitted as aliases.
+- Luma-style UI primitives: pill buttons, rounded cards with a soft ring/shadow surface, input/textarea/dialog geometry, consistent `--ring` focus states, muted hover surfaces and soft destructive colors, in both light and dark mode.
 - Light and dark modes: `:root` carries the default dark palette and `[data-theme="light"]` overrides it. The theme follows the system preference until the reader picks a mode, then remembers the choice.
 - Client-side full-text search powered by Hugo's JSON home output.
 - Article table of contents, reading time, word count, last-modified time, like button, back-to-top and scroll progress.
@@ -83,7 +84,7 @@ A Hugo theme for long-form writing, built on design tokens: restrained neutral s
 - `douban-card` shortcode: NeoDB lookup for cover art, local `cover` override and a type-icon fallback; the card uses the same neutral surface, border and radius as a shadcn Card.
 - Bilibili and YouTube embed shortcodes, plus a `sponsor` card (WeChat Pay, Alipay, Ko-fi).
 - Chroma syntax highlighting, opt-in highlight.js 11.13.0 and opt-in KaTeX 0.19.1 math rendering.
-- Optional Artalk comments and a busuanzi page-view partial.
+- Optional Artalk comments with a resilient loader (retries `Artalk.js` for up to a minute and on the `online` event), Luma-styled shadcn tokens and an optional local emoticons file via `[params.comments].emoticons`; plus a busuanzi page-view partial.
 - Open Graph, Twitter Card, canonical URLs and JSON-LD; RSS, sitemap and robots.txt.
 - Responsive navigation, keyboard focus states, reduced-motion support; Hugo Pipes minification and asset fingerprinting.
 
@@ -258,7 +259,7 @@ node scripts/build-tokens.mjs         # write assets/css/components/tokens.gener
 node scripts/build-tokens.mjs --check # fail if the generated file is stale
 ```
 
-`tokens.json` holds the shadcn/ui semantic palette for dark and light, the radius scale and the font stacks. Keep the semantic values in sync with the companion site (`hansen-web/tokens.json`); `themeOnly` in the file holds tokens only a blog needs.
+`tokens.json` holds the shadcn/ui Luma-style semantic palette for dark and light, the radius scale (`sm` through `4xl`) and the font stacks. Keep the semantic values in sync with the companion site (`hansen-web/tokens.json`); `themeOnly` in the file holds tokens only a blog needs.
 
 ## CSS architecture
 

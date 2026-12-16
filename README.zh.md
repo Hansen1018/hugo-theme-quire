@@ -9,7 +9,7 @@
 
 [![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/K3N525V491)
 
-面向长文写作的 Hugo 主题：基于设计令牌的中性表面、自动浅色/深色模式、本地全文搜索、相册，以及以阅读为中心的排版。
+面向长文写作的 Hugo 主题：基于 shadcn/ui Luma 新风格与设计令牌——柔和的大圆角几何、中性表面、自动浅色/深色模式、本地全文搜索、相册，以及以阅读为中心的排版。
 
 *Quire（书帖）是装订一本书时的一叠折页 —— 书就是由它缝成的。*
 
@@ -76,7 +76,8 @@
 - 首页、文章归档、文章页、娱乐、友链、关于与 404 页面
 - 文章归档按年份分组，支持标签与年份的 chip 筛选；移动端的筛选面板折叠成开关；行间使用虚线分隔
 - 娱乐页：自动读取文章里的 `douban-card` 短代码，通过 NeoDB 补全标题、封面、年份与评分，按类型（电影 / 剧集 / 书籍 / 音乐）分组，并可按类型与年份筛选；没有条目时导航入口自动隐藏
-- 设计令牌：shadcn/ui 中性色语义值放在 `tokens.json`，由 `scripts/build-tokens.mjs` 生成 `assets/css/components/tokens.generated.css`；组件样式使用的旧变量名（`--bg-0`、`--ink-1`、`--glass-bg`、`--accent-*`）以别名形式一并输出
+- 设计令牌：shadcn/ui Luma 风格的语义配色、延伸到 `--radius-4xl`（26px 胶囊控件）的圆角刻度，以及 surface/code/selection 令牌放在 `tokens.json`，由 `scripts/build-tokens.mjs` 生成 `assets/css/components/tokens.generated.css`；组件样式使用的旧变量名（`--bg-0`、`--ink-1`、`--glass-bg`、`--accent-*`）以别名形式一并输出
+- Luma 风格 UI 组件：胶囊按钮、带柔和 ring/阴影表面的圆角卡片、输入框 / textarea / 对话框几何、统一的 `--ring` 焦点态、muted hover 表面与柔和 destructive 色彩，浅色/深色一致
 - 浅色 / 深色模式：`:root` 是默认的深色主题，`[data-theme="light"]` 覆盖它；未手动选择时跟随系统，手动切换后记住选择
 - 基于首页 JSON 输出的前端全文搜索
 - 文章目录、阅读时间、字数统计、最后更新时间、点赞、回到顶部与滚动进度
@@ -85,7 +86,7 @@
 - `douban-card` 短代码：通过 NeoDB 获取封面，支持本地 `cover` 覆盖与类型图标回退；卡片沿用 shadcn Card 的中性表面、边框与圆角
 - Bilibili / YouTube 嵌入短代码，以及 `sponsor` 卡片（微信、支付宝、Ko-fi）
 - Chroma 代码高亮，可选 highlight.js 11.13.0 与 KaTeX 0.19.1 数学渲染
-- 可选的 Artalk 评论，以及 busuanzi 阅读量 partial
+- 可选的 Artalk 评论：重连加载器（最多一分钟内重试 `Artalk.js`，并在 `online` 事件时重试）、Luma 风格的 shadcn 令牌样式，以及通过 `[params.comments].emoticons` 指定本地表情文件；另含 busuanzi 阅读量 partial
 - Open Graph、Twitter Card、Canonical 与 JSON-LD；RSS、sitemap 与 robots.txt
 - 响应式导航、键盘焦点样式、reduced-motion 支持；Hugo Pipes 压缩与资源指纹
 
@@ -260,7 +261,7 @@ node scripts/build-tokens.mjs         # 写入 assets/css/components/tokens.gene
 node scripts/build-tokens.mjs --check # 生成文件过期时失败
 ```
 
-`tokens.json` 里是深浅两套 shadcn/ui 语义配色、圆角刻度和字体栈。语义值需与配套站点（`hansen-web/tokens.json`）保持一致；文件里的 `themeOnly` 放只有博客才需要的令牌。
+`tokens.json` 里是深浅两套 shadcn/ui Luma 风格语义配色、圆角刻度（`sm` 到 `4xl`）和字体栈。语义值需与配套站点（`hansen-web/tokens.json`）保持一致；文件里的 `themeOnly` 放只有博客才需要的令牌。
 
 ## CSS 组件架构
 
