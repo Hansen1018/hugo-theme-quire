@@ -19,6 +19,7 @@
       {{- warnf "quire: Artalk service is enabled but [params.comments].server is missing or still the placeholder ('https://your-artalk.example.com'). Comments will not load until you set the real server URL in your site's hugo.toml." -}}
     {{- end -}}
     {{ $server := .server | default "" }}
+    {{- $emoticons := .emoticons | default "" -}}
     {{ if $server }}
       {{- $siteName := .site | default site.Title -}}
       {{- $siteName = replace $siteName "’" "'" -}}
@@ -353,32 +354,32 @@
       </style>
       <div id="Comments"></div>
       <script>
-        // Resilient Artalk loader — survives missing/blocked Artalk.js
-        // (CSP, offline, ad-blocker, etc.). Three outcomes:
-        //   1) Artalk loaded → call Artalk.init + stagger animation
-        //   2) Artalk loaded but init threw → show fallback message
-        //   3) Artalk never loaded within 4s → show fallback message
-        // The fallback uses an inline message rather than empty space
-        // so visitors aren't left wondering if the section is broken.
+        // Resilient Artalk loader — survives a blocked, slow or temporarily
+        // unavailable Artalk.js (CSP, offline, ad-blocker, server restart).
+        // The deferred script tag above is tried first; if it never defines
+        // window.Artalk we show a fallback and keep re-fetching Artalk.js
+        // every 5s for up to a minute, then init as soon as it arrives.
         (function() {
+          var host = document.getElementById('Comments');
+          if (!host) return;
+          var ATK_SRC = {{ printf "%s/dist/Artalk.js" $server | jsonify | safeJS }};
+          var MAX_RETRIES = 12;
+          var retries = 0;
+          var retryTimer = null;
+          var initAttempted = false;
+
+          function showNotice(html) {
+            if (host.dataset.artalkMounted === '1') return;
+            host.innerHTML = html;
+          }
           function showFallback(reason) {
-            var host = document.getElementById('Comments');
-            if (!host) return;
-            // Idempotent: once fallback is shown, don't replace it again.
-            // The late-retry setTimeout below is the only path that clears it.
-            if (host.dataset.fallbackShown === '1') return;
             host.dataset.fallbackShown = '1';
-            host.innerHTML =
+            showNotice(
               '<div class="artalk-fallback" role="status">' +
-                '<p>💬 评论加载失败 (' + reason + ')</p>' +
-                '<p class="artalk-fallback__hint">最常见原因：站点 Content-Security-Policy 未放行 <code>' + {{ $server | jsonify }} + '</code>（script-src / connect-src）。</p>' +
-              '</div>';
-            // Late retry: Artalk.js might just be slow (slow network, CDN
-            // hiccup) rather than blocked. If it loads within 3s, tryInit()
-            // replaces the fallback message with the real comment UI.
-            setTimeout(function() {
-              if (typeof window.Artalk !== 'undefined') tryInit();
-            }, 3000);
+                '<p>评论加载失败 (' + reason + ')</p>' +
+                '<p class="artalk-fallback__hint">偶尔是 Artalk 服务刚好在重启，页面会自动重试。其他常见原因：站点 Content-Security-Policy 未放行 <code>' + {{ $server | jsonify }} + '</code>（script-src / connect-src）。</p>' +
+              '</div>'
+            );
           }
           function staggerComments() {
             var reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -394,57 +395,80 @@
               }
             });
           }
-          document.addEventListener('DOMContentLoaded', function() {
-            // Give the deferred Artalk.js a chance to define window.Artalk.
-            // The <script> tag uses defer, so it executes before DOMContentLoaded
-            // fires — but in CSP-blocked environments it never loads at all,
-            // so we still need the timeout watchdog below.
-            function tryInit() {
-              if (typeof window.Artalk !== 'undefined') {
-                var hostEl = document.getElementById('Comments');
-                if (hostEl && hostEl.dataset.fallbackShown === '1') {
-                  // Fallback was shown earlier; Artalk.js finally arrived.
-                  // Artalk.init() replaces #Comments content with real UI;
-                  // just clear the marker so the fallback doesn't replay.
-                  delete hostEl.dataset.fallbackShown;
-                  hostEl.innerHTML = '';
-                }
-                try {
-                  window.Artalk.init({
-                    el: '#Comments',
-                    pageKey: {{ $.Permalink | jsonify | safeJS }},
-                    pageTitle: {{ $.Title | jsonify | safeJS }},
-                    server: {{ $server | jsonify | safeJS }},
-                    site: {{ $siteName | jsonify | safeJS }}
-                  });
-                  if (typeof window.Artalk.on === 'function') {
-                    window.Artalk.on('list-loaded', staggerComments);
-                    window.Artalk.on('comments-refresh', staggerComments);
-                  } else {
-                    setTimeout(staggerComments, 300);
-                  }
-                } catch (err) {
-                  console.warn('[quire] Artalk.init failed:', err);
-                  showFallback('init error');
-                }
-                return true;
+          function stopRetry() {
+            if (retryTimer) { clearInterval(retryTimer); retryTimer = null; }
+          }
+          function tryInit() {
+            if (typeof window.Artalk === 'undefined') return false;
+            if (initAttempted) return true;
+            initAttempted = true;
+            stopRetry();
+            delete host.dataset.fallbackShown;
+            host.innerHTML = '';
+            host.dataset.artalkMounted = '1';
+            try {
+              window.Artalk.init({
+                el: '#Comments',
+                pageKey: {{ $.Permalink | jsonify | safeJS }},
+                pageTitle: {{ $.Title | jsonify | safeJS }},
+                server: {{ $server | jsonify | safeJS }},
+                site: {{ $siteName | jsonify | safeJS }}{{ with $emoticons }},
+                emoticons: {{ . | jsonify | safeJS }}{{ end }}
+              });
+              if (typeof window.Artalk.on === 'function') {
+                window.Artalk.on('list-loaded', staggerComments);
+                window.Artalk.on('comments-refresh', staggerComments);
+              } else {
+                setTimeout(staggerComments, 300);
               }
-              return false;
+            } catch (err) {
+              host.dataset.artalkMounted = '0';
+              console.warn('[quire] Artalk.init failed:', err);
+              showFallback('init error');
             }
-            if (!tryInit()) {
-              // Watchdog: poll for Artalk presence for up to 4s, then give up
-              var waited = 0;
-              var iv = setInterval(function() {
-                waited += 200;
-                if (tryInit() || waited >= 4000) {
-                  clearInterval(iv);
-                  if (waited >= 4000 && typeof window.Artalk === 'undefined') {
-                    showFallback('script blocked or unreachable');
-                  }
+            return true;
+          }
+          function loadScript() {
+            if (typeof window.Artalk !== 'undefined' || retries >= MAX_RETRIES) return;
+            retries++;
+            var s = document.createElement('script');
+            s.src = ATK_SRC + (ATK_SRC.indexOf('?') === -1 ? '?' : '&') + 'retry=' + retries + '-' + Date.now();
+            s.async = true;
+            s.onload = function() { tryInit(); };
+            document.head.appendChild(s);
+          }
+          function startRetry() {
+            if (retryTimer) return;
+            retryTimer = setInterval(function() {
+              if (typeof window.Artalk !== 'undefined') { tryInit(); return; }
+              if (retries >= MAX_RETRIES) { stopRetry(); return; }
+              loadScript();
+            }, 5000);
+          }
+          function onReady() {
+            if (tryInit()) return;
+            // Give the deferred Artalk.js a moment to define window.Artalk.
+            var waited = 0;
+            var iv = setInterval(function() {
+              waited += 200;
+              if (tryInit()) { clearInterval(iv); return; }
+              if (waited >= 4000) {
+                clearInterval(iv);
+                if (typeof window.Artalk === 'undefined') {
+                  showFallback('script unreachable');
+                  startRetry();
                 }
-              }, 200);
-            }
+              }
+            }, 200);
+          }
+          window.addEventListener('online', function() {
+            if (typeof window.Artalk === 'undefined' && !initAttempted) loadScript();
           });
+          if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', onReady);
+          } else {
+            onReady();
+          }
         })();
       </script>
     {{ end }}
