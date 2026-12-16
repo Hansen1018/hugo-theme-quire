@@ -3,8 +3,8 @@
 .article-header .breadcrumbs, .article-header .post-meta, .article-header .tag-list { justify-content: center; }
 .article-header h1 { margin: 22px 0 18px; font-size: clamp(42px,7vw,76px); line-height: 1.06; letter-spacing: -.05em; }
 .article-cover { display: block; width: 100%; margin: 0 0 28px 0; overflow: hidden; border-radius: var(--radius-4xl); }
-.article-cover img { display: block; width: 100%; height: auto; }
-.article-cover figcaption { text-align: center; font-size: 0.82em; margin: -10px 0 28px 0; letter-spacing: 0.02em; }
+.article-cover img { display: block; width: 100%; height: auto; border-radius: var(--radius-4xl); }
+.article-cover figcaption { text-align: center; font-size: 0.82em; margin: -10px 0 0 0; letter-spacing: 0.02em; }
 .article-cover figcaption .cover-caption-pill { display: inline-block; padding: 5px 12px; background: var(--background); border: 1px solid var(--border); border-radius: var(--radius-3xl); color: var(--foreground); }
 .article-deck { max-width: 680px; margin: auto; color: var(--ink-2); font-size: clamp(16px,2vw,19px); line-height: 1.7; }
 .tag-list--large { margin-top: 24px; }
