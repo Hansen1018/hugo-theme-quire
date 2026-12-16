@@ -3,9 +3,9 @@
 .archive-block__title { margin: 0 0 12px; font-size: 15px; letter-spacing: -.02em; color: var(--ink-2); }
 .tag-list--archive { padding: 18px 20px; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--card); gap: 10px; }
 .tag-list--archive a { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; font: 12px var(--font-mono); letter-spacing: .04em; }
-.tag-list--archive a.is-active { background: var(--accent-grad); color: #fff; border-color: transparent;  }
-.tag-list--archive a.is-active .archive-count { background: var(--accent); color: #fff; }
-.archive-count { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: var(--secondary); color: var(--ink-3); font: 10px var(--font-mono); }
+.tag-list--archive a.is-active { background: var(--primary); color: var(--primary-foreground); border-color: transparent; }
+.tag-list--archive a.is-active .archive-count { background: color-mix(in oklab, var(--primary-foreground) 16%, transparent); color: var(--primary-foreground); }
+.archive-count { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: var(--radius-sm); background: var(--secondary); color: var(--muted-foreground); font: 10px var(--font-mono); }
 .section--compact + .section--compact { border-top: 1px solid var(--line); padding-top: 28px; margin-top: 20px; }
 .post-card.is-hidden, .empty-state.is-hidden { display: none; }
 
