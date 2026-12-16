@@ -1,6 +1,7 @@
 <header class="site-header" data-header>
   <div class="header-inner">
     <a class="brand brand--text" href="{{ site.Home.RelPermalink }}" aria-label="{{ site.Title }} 首页">
+      <svg class="brand__logo" viewBox="0 0 256 256" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="26" stroke-linecap="round"><path d="M 170 195 A 86 78 0 1 1 205 160"/><path d="M 160 160 L 214 214"/></g></svg>
       <span class="brand__text">{{ site.Params.brand | default (printf "%s's Blog" site.Params.author) | default site.Title }}<span>.</span></span>
     </a>
     <nav class="main-nav" id="main-nav" aria-label="主导航">
