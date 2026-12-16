@@ -1,5 +1,10 @@
 # Quire
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="logo-dark.svg">
+  <img src="logo.svg" alt="Quire" width="480">
+</picture>
+
 [![build](https://img.shields.io/github/actions/workflow/status/Hansen1018/hugo-theme-quire/ci.yml?branch=main&style=flat)](https://github.com/Hansen1018/hugo-theme-quire/actions/workflows/ci.yml) [![stars](https://img.shields.io/github/stars/Hansen1018/hugo-theme-quire?style=flat)](https://github.com/Hansen1018/hugo-theme-quire/stargazers) [![release](https://img.shields.io/github/release/Hansen1018/hugo-theme-quire?style=flat)](https://github.com/Hansen1018/hugo-theme-quire/releases) [![license](https://img.shields.io/badge/license-GPL--3.0-orange?style=flat)](https://github.com/Hansen1018/hugo-theme-quire/blob/main/LICENSE) [![telegram](https://img.shields.io/badge/telegram-Hansen1018-blue?style=flat)](https://t.me/Hansen1018)
 
 A Hugo theme for long-form writing, built on design tokens: restrained neutral surfaces, automatic light and dark modes, local search, galleries and reading-first typography.
