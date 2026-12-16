@@ -1,7 +1,7 @@
 
 /* Entertainment — media cards (NeoDB records linked to blog posts) */
 .media-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; }
-.media-card { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius-xl); background: var(--card); transition: border-color .15s ease; }
+.media-card { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius-4xl); background: var(--card); transition: border-color .15s ease; }
 .media-card:hover { border-color: var(--ring); }
 .media-card__cover { position: relative; display: block; aspect-ratio: 2 / 3; overflow: hidden; background: var(--secondary); }
 .media-card__cover img { width: 100%; height: 100%; object-fit: contain; display: block; transition: transform .4s ease; }
@@ -10,7 +10,7 @@
 .media-card__title { color: var(--foreground); font-size: 15px; font-weight: 600; line-height: 1.45; }
 .media-card__title:hover { color: var(--muted-foreground); }
 .media-card__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; color: var(--muted-foreground); font: 11px var(--font-mono); }
-.media-card__rating { position: absolute; top: 10px; right: 10px; z-index: 2; padding: 3px 8px; border-radius: var(--radius-sm); background: var(--primary); color: var(--primary-foreground); font: 11px var(--font-mono); line-height: 1.4; }
+.media-card__rating { position: absolute; top: 10px; right: 10px; z-index: 2; padding: 3px 8px; border-radius: var(--radius-3xl); background: var(--primary); color: var(--primary-foreground); font: 11px var(--font-mono); line-height: 1.4; }
 @media (max-width: 640px) {
   .media-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 14px; }
 }
@@ -18,4 +18,4 @@
 .media-section + .media-section { margin-top: 44px; }
 .media-section__head { display: flex; align-items: center; margin-bottom: 16px; }
 .media-section__head h2 { display: inline-flex; align-items: center; gap: 10px; margin: 0; font-size: 22px; letter-spacing: -.02em; }
-.media-section__count { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 7px; border-radius: var(--radius-sm); background: var(--secondary); color: var(--muted-foreground); font: 11px var(--font-mono); }
+.media-section__count { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 7px; border-radius: var(--radius-3xl); background: var(--secondary); color: var(--muted-foreground); font: 11px var(--font-mono); }

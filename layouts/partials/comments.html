@@ -75,7 +75,7 @@
         .artalk .atk-main-editor {
           background:                 transparent !important;
           border:                     1px solid var(--border) !important;
-          border-radius:              var(--radius-lg) !important;
+          border-radius:              var(--radius-4xl) !important;
           margin-bottom:              24px !important;
           overflow:                   hidden;
         }
@@ -101,9 +101,9 @@
           height:                     36px !important;
           margin:                     0 !important;
           padding:                    0 12px !important;
-          background:                 transparent !important;
-          border:                     1px solid var(--input) !important;
-          border-radius:              var(--radius-md) !important;
+          background:                 color-mix(in oklab, var(--input) 50%, transparent) !important;
+          border:                     1px solid transparent !important;
+          border-radius:              var(--radius-3xl) !important;
           color:                      var(--foreground) !important;
           font:                       400 14px/1 var(--font-sans, system-ui, sans-serif) !important;
           outline:                    none !important;
@@ -115,7 +115,7 @@
         }
         .artalk .atk-main-editor > .atk-header input:focus {
           border-color:               var(--ring) !important;
-          box-shadow:                 0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent) !important;
+          box-shadow:                 0 0 0 3px color-mix(in oklab, var(--ring) 30%, transparent) !important;
         }
 
         /* ===== Textarea — shadcn Textarea ===== */
@@ -125,9 +125,9 @@
           min-height:                 120px !important;
           margin:                     8px 0 0 !important;
           padding:                    12px 14px !important;
-          background:                 transparent !important;
-          border:                     1px solid var(--input) !important;
-          border-radius:              var(--radius-md) !important;
+          background:                 color-mix(in oklab, var(--input) 50%, transparent) !important;
+          border:                     1px solid transparent !important;
+          border-radius:              var(--radius-2xl) !important;
           color:                      var(--foreground) !important;
           font:                       400 15px/1.65 var(--font-sans, system-ui, sans-serif) !important;
           outline:                    none !important;
@@ -140,7 +140,7 @@
         }
         .artalk .atk-main-editor .atk-textarea:focus {
           border-color:               var(--ring) !important;
-          box-shadow:                 0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent) !important;
+          box-shadow:                 0 0 0 3px color-mix(in oklab, var(--ring) 30%, transparent) !important;
         }
 
         /* ===== Bottom bar — ghost plug buttons + primary send ===== */
@@ -156,17 +156,17 @@
           height:                     32px !important;
           padding:                    0 8px !important;
           color:                      var(--muted-foreground) !important;
-          border-radius:              var(--radius-md) !important;
+          border-radius:              var(--radius-4xl) !important;
           transition:                 background .15s ease, color .15s ease !important;
         }
         .artalk .atk-main-editor > .atk-bottom .atk-plug-btn:hover {
-          color:                      var(--accent-foreground) !important;
-          background:                 var(--accent) !important;
+          color:                      var(--foreground) !important;
+          background:                 var(--muted) !important;
         }
         .artalk .atk-main-editor > .atk-bottom .atk-plug-btn:focus-visible,
         .artalk .atk-common-action-btn:focus-visible {
           outline:                    none !important;
-          box-shadow:                 0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent) !important;
+          box-shadow:                 0 0 0 3px color-mix(in oklab, var(--ring) 30%, transparent) !important;
         }
         .artalk .atk-main-editor > .atk-bottom .atk-send-btn {
           height:                     36px !important;
@@ -175,17 +175,17 @@
           background:                 var(--primary) !important;
           color:                      var(--primary-foreground) !important;
           border:                     1px solid transparent !important;
-          border-radius:              var(--radius-md) !important;
+          border-radius:              var(--radius-4xl) !important;
           font:                       500 14px/1 var(--font-sans, system-ui, sans-serif) !important;
           box-shadow:                 0 1px 2px 0 color-mix(in oklab, var(--foreground) 8%, transparent) !important;
           transition:                 opacity .15s ease !important;
         }
         .artalk .atk-main-editor > .atk-bottom .atk-send-btn:hover {
-          opacity:                    .9 !important;
+          opacity:                    .8 !important;
         }
         .artalk .atk-main-editor > .atk-bottom .atk-send-btn:focus-visible {
           outline:                    none !important;
-          box-shadow:                 0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent) !important;
+          box-shadow:                 0 0 0 3px color-mix(in oklab, var(--ring) 30%, transparent) !important;
         }
 
         /* ===== List header + sort dropdown ===== */
@@ -210,7 +210,7 @@
           background:                 var(--popover) !important;
           color:                      var(--popover-foreground) !important;
           border:                     1px solid var(--border) !important;
-          border-radius:              var(--radius-md) !important;
+          border-radius:              var(--radius-3xl) !important;
           box-shadow:                 0 4px 12px color-mix(in oklab, var(--foreground) 10%, transparent) !important;
         }
         .artalk .atk-dropdown-item:hover,
@@ -225,7 +225,7 @@
           margin-top:                 12px !important;
           background:                 transparent !important;
           border:                     1px solid var(--border) !important;
-          border-radius:              var(--radius-lg) !important;
+          border-radius:              var(--radius-4xl) !important;
         }
         .artalk .atk-nick,
         .artalk .atk-nick a {
@@ -283,7 +283,7 @@
           font:                       400 14px/1.6 var(--font-sans, system-ui, sans-serif) !important;
           padding:                    20px !important;
           border:                     1px dashed var(--border) !important;
-          border-radius:              var(--radius-lg) !important;
+          border-radius:              var(--radius-4xl) !important;
           background:                 var(--muted) !important;
           text-align:                 left !important;
         }
@@ -298,7 +298,7 @@
           font-size:                  12px !important;
           padding:                    1px 6px !important;
           border:                     1px solid var(--border) !important;
-          border-radius:              var(--radius-sm) !important;
+          border-radius:              var(--radius-lg) !important;
           background:                 var(--background) !important;
           color:                      var(--foreground) !important;
         }

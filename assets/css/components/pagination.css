@@ -4,13 +4,13 @@
 .pagination-item {
   display: inline-flex; align-items: center; justify-content: center;
   min-width: 36px; height: 36px; padding: 0 12px;
-  border: 1px solid var(--input); border-radius: var(--radius-md);
+  border: 1px solid var(--border); border-radius: var(--radius-4xl);
   background: var(--background); color: var(--foreground);
   font: 500 14px/1 var(--font-sans, system-ui, sans-serif); text-decoration: none;
   transition: background-color .15s ease, border-color .15s ease, color .15s ease, box-shadow .15s ease, opacity .15s ease;
 }
-.pagination-item:hover { border-color: var(--border); background: var(--accent); color: var(--accent-foreground); }
-.pagination-item:focus-visible { outline: none; box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent); }
+.pagination-item:hover { border-color: var(--border); background: var(--muted); color: var(--foreground); }
+.pagination-item:focus-visible { outline: none; box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 30%, transparent); }
 .pagination-item.is-active { background: var(--primary); border-color: var(--primary); color: var(--primary-foreground); font-weight: 600; cursor: default; }
 .pagination-item.is-active:hover { background: var(--primary); border-color: var(--primary); color: var(--primary-foreground); }
 .pagination-item.is-disabled { opacity: .5; pointer-events: none; cursor: default; }

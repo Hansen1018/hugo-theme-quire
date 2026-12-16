@@ -1,13 +1,13 @@
 /* Breakpoint scale: 480 (sm) / 760 (md) / 980 (lg) */
 @media (max-width: 980px) {
   .header-inner { grid-template-columns: 1fr auto; }
-  .main-nav { position: absolute; top: calc(100% + 4px); left: 22px; right: 22px; display: grid; visibility: hidden; padding: 10px; border-radius: var(--radius-lg); background: var(--background); opacity: 0; transform: translateY(-8px); transition: opacity .2s ease,transform .2s ease,visibility .2s; }
+  .main-nav { position: absolute; top: calc(100% + 4px); left: 22px; right: 22px; display: grid; visibility: hidden; padding: 10px; border-radius: var(--radius-3xl); background: var(--background); opacity: 0; transform: translateY(-8px); transition: opacity .2s ease,transform .2s ease,visibility .2s; }
   .main-nav.is-open { visibility: visible; opacity: 1; transform: none; }
-  .main-nav a { padding: 11px 13px; border-radius: var(--radius-md); }
+  .main-nav a { padding: 11px 13px; border-radius: var(--radius-4xl); }
   .menu-toggle { display: block; }
   .article-layout { grid-template-columns: minmax(0,820px); }
   .toc { position: static; grid-row: 1; }
-  .toc__inner { padding: 18px 20px; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--card); }
+  .toc__inner { padding: 18px 20px; border: 1px solid var(--border); border-radius: var(--radius-3xl); background: var(--card); }
 }
 
 @media (max-width: 760px) {
@@ -82,7 +82,7 @@
   .page-hero { padding-top: 130px; }
   .page-hero h1 { font-size: clamp(44px,14vw,70px); }
   .article { padding-top: 126px; }
-  .article-main { padding: 28px 20px; border-radius: var(--radius-lg); }
+  .article-main { padding: 28px 20px; border-radius: var(--radius-4xl); }
   .article-header h1 { font-size: clamp(39px,12vw,62px); }
   .post-nav { grid-template-columns: 1fr; }
   .article-share { flex-wrap: wrap; }
@@ -123,7 +123,7 @@
   .post-card__foot .tag-list { display: none; }
   .post-card__foot { align-items: flex-start; flex-direction: column; }
   .term-grid { grid-template-columns: 1fr; }
-  .pagination { grid-template-columns: 1fr 1fr; border-radius: var(--radius-lg); }
+  .pagination { grid-template-columns: 1fr 1fr; border-radius: var(--radius-4xl); }
   .pagination > span:nth-child(2) { grid-column: 1/-1; grid-row: 1; }
   .not-found > div { width: 100%; flex-direction: column; }
   .not-found__cta { flex-direction: column; }

@@ -21,8 +21,8 @@
   gap: 6px;
   height: 32px;
   padding: 0 12px;
-  border: 1px solid var(--input);
-  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-4xl);
   background: var(--background);
   color: var(--foreground);
   cursor: pointer;
@@ -38,21 +38,21 @@
   -webkit-tap-highlight-color: transparent;
 }
 .action-btn:hover {
-  background: var(--accent);
+  background: var(--muted);
   border-color: var(--border);
-  color: var(--accent-foreground);
+  color: var(--foreground);
 }
 .action-btn:active { opacity: .9; }
 .action-btn:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 30%, transparent);
 }
 
 /* Light theme: dark-on-light glass tint */
 
 /* Support-link modifier — cyan accent on hover, anchors to /about/#支持我 */
 .action-btn--support { text-decoration: none; cursor: pointer; }
-.action-btn--support:hover { color: var(--accent-foreground); border-color: var(--border); background: var(--accent); }
+.action-btn--support:hover { color: var(--foreground); border-color: var(--border); background: var(--muted); }
 /* Like-specific bits — only the actual button keeps .like-btn.
    .is-liked is the permanent "already liked" state (one-way, no un-like). */
 .action-btn .like-icon { display: inline-flex; flex: 0 0 auto; transition: transform .35s cubic-bezier(.22, 1, .36, 1); }
