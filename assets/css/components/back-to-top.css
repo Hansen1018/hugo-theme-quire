@@ -6,19 +6,19 @@
   z-index: 50;
   display: grid;
   place-items: center;
-  width: clamp(40px, 4vw, 52px);
-  height: clamp(40px, 4vw, 52px);
+  width: 36px;
+  height: 36px;
   padding: 0;
-  border: 1px solid var(--line-strong);
-  border-radius: 999px;
-  background: var(--glass-bg);
-  color: var(--ink-1);
-  box-shadow: 0 12px 30px -12px rgba(0,0,0,.45);
+  border: 1px solid var(--input);
+  border-radius: var(--radius-md);
+  background: var(--background);
+  color: var(--foreground);
+  box-shadow: 0 4px 12px color-mix(in oklab, var(--foreground) 10%, transparent);
   cursor: pointer;
   opacity: 0;
   transform: translateY(8px);
   pointer-events: none;
-  transition: opacity .25s ease, transform .25s ease, background .25s ease, color .25s ease, border-color .25s ease;
+  transition: opacity .25s ease, transform .25s ease, background-color .15s ease, color .15s ease, border-color .15s ease, box-shadow .15s ease;
 }
 .back-to-top.is-visible {
   opacity: 1;
@@ -31,8 +31,8 @@
   border-color: var(--border);
 }
 .back-to-top:focus-visible {
-  outline: 2px solid var(--accent-2);
-  outline-offset: 3px;
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent);
 }
 .back-to-top svg {
   width: 18px;

@@ -18,44 +18,41 @@
 .action-btn {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 7px 15px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--glass-bg);
-  color: var(--ink-2);
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--input);
+  border-radius: var(--radius-md);
+  background: var(--background);
+  color: var(--foreground);
   cursor: pointer;
-  font: 550 12px/1 var(--font-sans, system-ui, sans-serif);
+  font: 500 12px/1 var(--font-sans, system-ui, sans-serif);
   letter-spacing: 0;
   transition:
-    background .25s ease,
-    border-color .25s ease,
-    color .25s ease,
-    transform .25s ease;
+    background-color .15s ease,
+    border-color .15s ease,
+    color .15s ease,
+    box-shadow .15s ease,
+    opacity .15s ease;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
 }
 .action-btn:hover {
-  background: var(--glass-bg-hover);
-  border-color: var(--line-strong);
-  color: var(--ink-1);
-  transform: translateY(-1px);
+  background: var(--accent);
+  border-color: var(--border);
+  color: var(--accent-foreground);
 }
-.action-btn:active { transform: translateY(0) scale(.98); }
+.action-btn:active { opacity: .9; }
 .action-btn:focus-visible {
-  outline: 2px solid var(--accent-2);
-  outline-offset: 2px;
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent);
 }
 
 /* Light theme: dark-on-light glass tint */
 
 /* Support-link modifier — cyan accent on hover, anchors to /about/#支持我 */
 .action-btn--support { text-decoration: none; cursor: pointer; }
-.action-btn--support:hover {
-  color: var(--accent-foreground);
-  border-color: var(--border);
-  background: var(--accent);
-}
+.action-btn--support:hover { color: var(--accent-foreground); border-color: var(--border); background: var(--accent); }
 /* Like-specific bits — only the actual button keeps .like-btn.
    .is-liked is the permanent "already liked" state (one-way, no un-like). */
 .action-btn .like-icon { display: inline-flex; flex: 0 0 auto; transition: transform .35s cubic-bezier(.22, 1, .36, 1); }
@@ -71,15 +68,15 @@
 /* Liked state — pink, non-interactive. Title attribute signals one-way. */
 .like-btn.is-liked {
   cursor: not-allowed;
-  color: #ff6b8a;
-  border-color: #ff6b8a;
-  background: color-mix(in oklab, #ff6b8a 12%, var(--card));
+  color: var(--like-pink);
+  border-color: color-mix(in oklab, var(--like-pink) 55%, var(--border));
+  background: color-mix(in oklab, var(--like-pink) 12%, var(--background));
 }
 .action-btn.is-liked .like-icon path { fill: currentColor; stroke: currentColor; }
 .like-btn.is-liked:hover {
-  background: color-mix(in oklab, #ff5277 16%, var(--card));
-  color: #ff5277;
-  transform: none;
+  background: color-mix(in oklab, var(--like-pink-hot) 16%, var(--background));
+  color: var(--like-pink-hot);
+  border-color: color-mix(in oklab, var(--like-pink-hot) 55%, var(--border));
 }
 .action-btn.is-liked .like-icon { transform: scale(1.1); }
 .action-btn.bump .like-icon { animation: like-bump .55s cubic-bezier(.22, 1, .36, 1); }
@@ -108,7 +105,7 @@
   letter-spacing: -.005em;
   line-height: 1;
 }
-.article-share > .button { min-height: 30px; padding: 7px 16px; font-size: 14px; }
+.article-share > .button { height: 32px; min-height: 32px; padding: 0 12px; font-size: 14px; }
 .article-comments {
   position: relative;
   z-index: 1;

@@ -11,10 +11,14 @@
 .main-nav { display: flex; align-items: center; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); }
 .main-nav a { padding: 8px 14px; border-radius: 999px; color: var(--ink-3); font-size: 13px; transition: color .2s ease, background .2s ease, transform .2s ease; }
 .main-nav a:hover, .main-nav a.is-active { background: var(--accent); color: var(--accent-foreground); }
-.main-nav a:active, .icon-button:active, .button:active { transform: scale(.98); }
+.main-nav a:active { transform: scale(.98); }
 .header-actions { display: flex; justify-content: flex-end; align-items: center; gap: 8px; }
-.icon-button { display: grid; place-items: center; width: 38px; height: 38px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--card); cursor: pointer; transition: background .2s ease, border-color .2s ease, transform .2s ease; }
-.icon-button:hover { background: var(--accent); border-color: var(--line-strong); }
-.icon-button svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
-.menu-toggle { display: none; width: 38px; height: 38px; padding: 9px; border: 1px solid var(--line); border-radius: 50%; background: var(--card); cursor: pointer; }
+.icon-button { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 1px solid var(--input); border-radius: var(--radius-md); background: var(--background); color: var(--foreground); cursor: pointer; transition: background-color .15s ease, border-color .15s ease, color .15s ease, box-shadow .15s ease, opacity .15s ease; }
+.icon-button:hover { background: var(--accent); border-color: var(--border); color: var(--accent-foreground); }
+.icon-button:focus-visible { outline: none; box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent); }
+.icon-button:disabled { opacity: .5; pointer-events: none; }
+.icon-button svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.menu-toggle { display: none; width: 36px; height: 36px; padding: 8px; border: 1px solid var(--input); border-radius: var(--radius-md); background: var(--background); color: var(--foreground); cursor: pointer; transition: background-color .15s ease, border-color .15s ease, color .15s ease, box-shadow .15s ease; }
+.menu-toggle:hover { background: var(--accent); border-color: var(--border); color: var(--accent-foreground); }
+.menu-toggle:focus-visible { outline: none; box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent); }
 .menu-toggle > span:not(.sr-only) { display: block; height: 1px; margin: 4px 0; background: currentColor; transition: transform .2s ease, opacity .2s ease; }
