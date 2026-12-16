@@ -82,7 +82,7 @@ A Hugo theme for long-form writing, built on design tokens: restrained neutral s
 - Photo gallery shortcode backed by PhotoSwipe 5.4.4 (CSS grid, optional captions).
 - `douban-card` shortcode: NeoDB lookup for cover art, local `cover` override and a type-icon fallback; the card uses the same neutral surface, border and radius as a shadcn Card.
 - Bilibili and YouTube embed shortcodes, plus a `sponsor` card (WeChat Pay, Alipay, Ko-fi).
-- Chroma syntax highlighting, opt-in highlight.js 11.12.0 and opt-in KaTeX 0.19.0 math rendering.
+- Chroma syntax highlighting, opt-in highlight.js 11.13.0 and opt-in KaTeX 0.19.1 math rendering.
 - Optional Artalk comments and a busuanzi page-view partial.
 - Open Graph, Twitter Card, canonical URLs and JSON-LD; RSS, sitemap and robots.txt.
 - Responsive navigation, keyboard focus states, reduced-motion support; Hugo Pipes minification and asset fingerprinting.
@@ -134,8 +134,8 @@ theme = 'quire'
   since = 2024
   copyright = 'CC BY-NC-ND 4.0 DEED'
   copyright_url = 'https://creativecommons.org/licenses/by-nc-nd/4.0/'
-  # highlight = 'hljs'   # load highlight.js 11.12.0 instead of Chroma styles
-  # math = true          # enable KaTeX 0.19.0 rendering
+  # highlight = 'hljs'   # load highlight.js 11.13.0 instead of Chroma styles
+  # math = true          # enable KaTeX 0.19.1 rendering
 
 [menus]
   [[menus.main]]
