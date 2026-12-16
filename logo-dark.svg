@@ -1,9 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 256" width="960" height="256" role="img" aria-label="Quire">
-  <title>Quire</title>
-  <g transform="translate(16 12) scale(0.84)" fill="none" stroke="#fafafa" stroke-width="24" stroke-linecap="round">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Quire — A quiet Hugo theme for long-form writing">
+  <title>Quire — A quiet Hugo theme for long-form writing</title>
+  <defs>
+    <pattern id="grid" width="56" height="56" patternUnits="userSpaceOnUse">
+      <path d="M56 0H0v56" fill="none" stroke="#ffffff" stroke-opacity=".035"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="#0a0a0a"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <g transform="translate(80, 80)">
+    <rect width="160" height="32" rx="16" fill="#18181b" stroke="#27272a"/>
+    <text x="80" y="16" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="13" fill="#d4d4d8" text-anchor="middle" dominant-baseline="central" letter-spacing="2">HUGO THEME</text>
+  </g>
+  <text x="80" y="270" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', 'Inter', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="148" font-weight="800" fill="#fafafa" letter-spacing="-6">Quire</text>
+  <rect x="80" y="322" width="72" height="3" rx="1.5" fill="#52525b"/>
+  <text x="80" y="372" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', 'Inter', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="34" fill="#d4d4d8">A quiet Hugo theme for long-form writing.</text>
+  <g transform="translate(80, 424)" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="14" letter-spacing="2" fill="#d4d4d8">
+    <g><rect width="170" height="30" rx="15" fill="#18181b" stroke="#27272a"/><text x="85" y="15" text-anchor="middle" dominant-baseline="central">DESIGN TOKENS</text></g>
+    <g transform="translate(184, 0)"><rect width="152" height="30" rx="15" fill="#18181b" stroke="#27272a"/><text x="76" y="15" text-anchor="middle" dominant-baseline="central">LIGHT + DARK</text></g>
+    <g transform="translate(350, 0)"><rect width="162" height="30" rx="15" fill="#18181b" stroke="#27272a"/><text x="81" y="15" text-anchor="middle" dominant-baseline="central">CLIENT SEARCH</text></g>
+    <g transform="translate(526, 0)"><rect width="112" height="30" rx="15" fill="#18181b" stroke="#27272a"/><text x="56" y="15" text-anchor="middle" dominant-baseline="central">ARCHIVES</text></g>
+  </g>
+  <text x="80" y="560" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="14" fill="#ffffff" fill-opacity=".45" letter-spacing="2">github.com/Hansen1018/hugo-theme-quire</text>
+  <g transform="translate(888 196) scale(1.12)" fill="none" stroke="#fafafa" stroke-width="22" stroke-linecap="round">
     <path d="M 170 195 A 86 78 0 1 1 205 160"/>
     <path d="M 160 160 L 214 214"/>
   </g>
-  <text x="330" y="128" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', 'Inter', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="104" font-weight="800" fill="#fafafa" letter-spacing="-4" dominant-baseline="central">Quire</text>
-  <text x="332" y="206" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="500" fill="#a1a1aa" letter-spacing="2.4" dominant-baseline="central">A QUIET HUGO THEME</text>
 </svg>
