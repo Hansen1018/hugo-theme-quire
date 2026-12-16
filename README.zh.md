@@ -84,7 +84,7 @@
 - PhotoSwipe 5.4.4 驱动的相册短代码（CSS 网格、可选图注）
 - `douban-card` 短代码：通过 NeoDB 获取封面，支持本地 `cover` 覆盖与类型图标回退；卡片沿用 shadcn Card 的中性表面、边框与圆角
 - Bilibili / YouTube 嵌入短代码，以及 `sponsor` 卡片（微信、支付宝、Ko-fi）
-- Chroma 代码高亮，可选 highlight.js 11.12.0 与 KaTeX 0.19.0 数学渲染
+- Chroma 代码高亮，可选 highlight.js 11.13.0 与 KaTeX 0.19.1 数学渲染
 - 可选的 Artalk 评论，以及 busuanzi 阅读量 partial
 - Open Graph、Twitter Card、Canonical 与 JSON-LD；RSS、sitemap 与 robots.txt
 - 响应式导航、键盘焦点样式、reduced-motion 支持；Hugo Pipes 压缩与资源指纹
@@ -136,8 +136,8 @@ theme = 'quire'
   since = 2024
   copyright = 'CC BY-NC-ND 4.0 DEED'
   copyright_url = 'https://creativecommons.org/licenses/by-nc-nd/4.0/'
-  # highlight = 'hljs'   # 用 highlight.js 11.12.0 代替 Chroma 样式
-  # math = true          # 开启 KaTeX 0.19.0 数学渲染
+  # highlight = 'hljs'   # 用 highlight.js 11.13.0 代替 Chroma 样式
+  # math = true          # 开启 KaTeX 0.19.1 数学渲染
 
 [menus]
   [[menus.main]]
