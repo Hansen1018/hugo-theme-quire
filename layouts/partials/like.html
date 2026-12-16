@@ -86,10 +86,21 @@
     try { localStorage.setItem(LOCAL_KEY + ':count', count); } catch (e) {}
   }
 
-  fetch('/api/like/count?key=' + encodeURIComponent(pageKey))
-    .then(function (r) { return r.json(); })
+  fetch('/api/like/state?key=' + encodeURIComponent(pageKey), { credentials: 'same-origin' })
+    .then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    })
     .then(function (data) {
-      if (data && typeof data.count === 'number') setCount(data.count);
+      if (!data) return;
+      if (typeof data.count === 'number') setCount(data.count);
+      // The server tracks likes per anonymous UID cookie. If this browser
+      // already voted (e.g. localStorage was cleared) sync the locked state
+      // so the button cannot be clicked a second time.
+      if (data.liked && posted !== true) {
+        setLikedState(true);
+        try { localStorage.setItem(LOCAL_KEY, '1'); } catch (e) {}
+      }
     })
     .catch(function () {
       var localCount = parseInt(localStorage.getItem(LOCAL_KEY + ':count') || '0', 10);
