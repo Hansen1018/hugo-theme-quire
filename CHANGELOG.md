@@ -2,6 +2,33 @@
 
 All notable changes to this project are documented here.
 
+## [0.2.0] - 2026-12-16
+
+Adopts the shadcn/ui **Luma** style (soft rounded geometry and softer color surfaces), refreshes the Quire brand assets, and fixes the comments, like and gallery regressions found after v0.1.0.
+
+### Added
+
+- Luma radius scale: `--radius-2xl` / `--radius-3xl` / `--radius-4xl` (18 / 22 / 26px), alongside the existing `sm`–`xl` scale.
+- Luma color tokens: `destructive-foreground`, `surface`, `surface-foreground`, `code`, `code-foreground`, `code-highlight`, `code-number`, `selection` and `selection-foreground`, shared with the companion site.
+- Optional `[params.comments].emoticons` override, allowing a local emoticons JSON instead of the CDN default.
+
+### Changed
+
+- All buttons, icon buttons, navigation entries, dialogs, cards and the Artalk editor use `rounded-4xl` pill/soft geometry; badges, chips, tags and inputs use `rounded-3xl`; textareas, code blocks and dropdown items use `rounded-2xl`.
+- Button interactions now follow Luma: muted hover surfaces, default hover at 80% primary, soft destructive variants, `translate-y-px` active press and 30% opacity ring focus.
+- Cards use the Luma ring/shadow surface; inputs use `input/50` backgrounds and ring borders; search and sheet overlays get a blurred backdrop; selection uses the new selection tokens.
+- Archives, pagination, friends, search, footer, sponsor tabs, 404, gallery, entertainment cards, term cards and `douban-card` now consume the Luma radii/colors; status dots use `status-online`.
+- Artalk comment styling is mapped directly to shadcn semantic tokens; buttons and comment controls use Luma radii and focus rings.
+- Pinned CDN libraries bumped to highlight.js 11.13.0 and KaTeX 0.19.1; new Quire logo, mark, favicon and social card; README logo spans the full width.
+
+### Fixed
+
+- The like widget now calls `/api/like/state` (the deployed endpoint) instead of the 404-ing `/api/like/count` and syncs the saved liked state.
+- The Artalk loader retries `Artalk.js` every 5 seconds for up to a minute and on `online`, recovering after transient restarts; local emoticons avoid CSP failures.
+- Missing semicolon between two IIFEs in `assets/js/main.js` no longer throws and the justified gallery layout runs.
+- Active pagination and active archive tags use `--primary-foreground` in dark mode; prose links use `--primary`; search focus no longer uses hard-coded cyan.
+- Cover images keep their bottom corners rounded when a caption is present, and the caption no longer adds a duplicate bottom gap.
+
 ## [0.1.0] - 2026-12-16
 
 First public release. Quire starts from the Lumenveil layout code and is rebuilt around the shadcn/ui neutral token layer.
