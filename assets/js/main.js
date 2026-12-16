@@ -411,7 +411,7 @@ yearPills.forEach((pill) => pill.classList.toggle('is-active', pill.dataset.year
       if (allPill) allPill.classList.add('is-active')
     }
   }
-})()
+})();
 
   // Page view counter — busuanzi (third-party CN service).
   // The <span id="busuanzi_value_page_pv"> element is auto-populated by
