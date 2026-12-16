@@ -12,7 +12,7 @@
   margin: 2.4em auto;
   padding: clamp(18px, 3vw, 28px);
   max-width: 380px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--border);
   border-radius: var(--radius-xl);
   background: var(--card);
   box-shadow: var(--glass-shadow);
@@ -36,8 +36,8 @@
   display: flex;
   gap: 4px;
   padding: 4px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
   background: var(--secondary);
 }
 
@@ -48,18 +48,19 @@
   justify-content: center;
   gap: 6px;
   padding: 7px 10px;
-  border-radius: 999px;
-  color: var(--ink-2);
+  border-radius: var(--radius-sm);
+  color: var(--muted-foreground);
   font-size: 13px;
+  font-weight: 500;
   letter-spacing: .01em;
   cursor: pointer;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
-  transition: color .2s ease, background .2s ease, opacity .2s ease;
+  transition: color .15s ease, background-color .15s ease, opacity .15s ease;
   opacity: .82;
 }
 
-.sponsor__tab:hover { color: var(--ink-1); opacity: 1; }
+.sponsor__tab:hover { color: var(--foreground); opacity: 1; }
 
 .sponsor__icon {
   width: 16px;
@@ -108,7 +109,7 @@
 .sponsor__radio--wechat:checked ~ .sponsor__tabs .sponsor__tab[for$="-wechat"],
 .sponsor__radio--alipay:checked ~ .sponsor__tabs .sponsor__tab[for$="-alipay"],
 .sponsor__radio--kofi:checked   ~ .sponsor__tabs .sponsor__tab[for$="-kofi"] {
-  color: var(--ink-1);
+  color: var(--accent-foreground);
   background: var(--accent);
   box-shadow: inset 0 0 0 1px var(--border);
   opacity: 1;
@@ -124,8 +125,8 @@
 .sponsor__radio--wechat:focus-visible ~ .sponsor__tabs .sponsor__tab[for$="-wechat"],
 .sponsor__radio--alipay:focus-visible ~ .sponsor__tabs .sponsor__tab[for$="-alipay"],
 .sponsor__radio--kofi:focus-visible   ~ .sponsor__tabs .sponsor__tab[for$="-kofi"] {
-  outline: 2px solid var(--accent-2);
-  outline-offset: 2px;
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent);
 }
 
 /* QR code panel */
@@ -133,23 +134,21 @@
   padding: 12px;
   border-radius: var(--radius-md);
   background: #ffffff;
-  box-shadow:
-    0 16px 36px -16px rgba(0, 0, 0, .55),
-    0 0 0 1px rgba(255, 255, 255, .04);
+  box-shadow: 0 4px 12px color-mix(in oklab, var(--foreground) 10%, transparent);
 }
 
 .sponsor__qr img {
   display: block;
   width: 200px;
   height: 200px;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   object-fit: contain;
 }
 
 .sponsor__hint {
   margin: 0;
   font-size: 13.5px;
-  color: var(--ink-3);
+  color: var(--muted-foreground);
   line-height: 1.5;
 }
 
@@ -158,22 +157,24 @@
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  padding: 13px 24px;
-  border-radius: 999px;
+  height: 36px;
+  padding: 0 18px;
+  border-radius: var(--radius-md);
   background: linear-gradient(135deg, #ff5e5b 0%, #ff8a4c 100%);
   color: #fff;
-  font-size: 14px;
-  font-weight: 600;
+  font: 500 14px/1 var(--font-sans, system-ui, sans-serif);
   letter-spacing: .01em;
   text-decoration: none;
-  transition: transform .2s ease, box-shadow .25s ease, filter .2s ease;
-  box-shadow: 0 12px 28px -10px rgba(255, 94, 91, .55);
+  transition: opacity .15s ease, box-shadow .15s ease;
+  box-shadow: 0 1px 2px color-mix(in oklab, var(--foreground) 8%, transparent);
 }
 
 .sponsor__kofi:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 16px 32px -10px rgba(255, 94, 91, .7);
-  filter: brightness(1.05);
+  opacity: .9;
+}
+.sponsor__kofi:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent);
 }
 
 .sponsor__kofi svg {
@@ -186,7 +187,7 @@
   margin: 18px 0 0;
   text-align: center;
   font-size: 13px;
-  color: var(--ink-2);
+  color: var(--muted-foreground);
   line-height: 1.55;
 }
 

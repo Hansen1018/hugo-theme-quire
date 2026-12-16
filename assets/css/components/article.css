@@ -5,7 +5,7 @@
 .article-cover { display: block; width: 100%; margin: 0 0 28px 0; overflow: hidden; border-radius: var(--radius-lg); }
 .article-cover img { display: block; width: 100%; height: auto; }
 .article-cover figcaption { text-align: center; font-size: 0.82em; margin: -10px 0 28px 0; letter-spacing: 0.02em; }
-.article-cover figcaption .cover-caption-pill { display: inline-block; padding: 5px 14px; background: #0a0a0a; border: 1px solid rgba(255,255,255,.08); border-radius: 999px; color: rgba(255,255,255,.85); }
+.article-cover figcaption .cover-caption-pill { display: inline-block; padding: 5px 12px; background: var(--background); border: 1px solid var(--border); border-radius: var(--radius-md); color: var(--foreground); }
 .article-deck { max-width: 680px; margin: auto; color: var(--ink-2); font-size: clamp(16px,2vw,19px); line-height: 1.7; }
 .tag-list--large { margin-top: 24px; }
 .tag-list--large a, .tag-list--large span { padding: 5px 10px; font-size: 11px; }
@@ -19,7 +19,8 @@
 .prose h3 { margin: 2em 0 .7em; font-size: 23px; }
 .prose h4 { margin: 1.7em 0 .6em; font-size: 19px; }
 .prose p, .prose ul, .prose ol { margin: 1.15em 0; }
-.prose a { color: var(--accent-2); text-decoration: underline; text-decoration-color: rgba(34,211,238,.35); text-underline-offset: 3px; }
+.prose a { color: var(--primary); text-decoration: underline; text-decoration-color: color-mix(in oklab, var(--primary) 40%, transparent); text-underline-offset: 3px; }
+.prose a:hover { text-decoration-color: var(--primary); }
 .prose strong { color: var(--ink-1); }
 .prose blockquote { margin: 1.8em 0; padding: 16px 20px; border-left: 3px solid var(--accent-1); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; background: var(--secondary); color: var(--ink-2); }
 .prose blockquote p { margin: 0; }
@@ -155,9 +156,9 @@
 .prose table { display: block; width: 100%; overflow-x: auto; margin: 1.8em 0; border-collapse: collapse; }
 .prose th, .prose td { padding: 10px 14px; border: 1px solid var(--line); text-align: left; }
 .prose th { background: var(--secondary); color: var(--ink-1); }
-.prose :not(pre) > code { padding: 2px 6px; border: 1px solid var(--line); border-radius: 5px; background: var(--secondary); color: var(--foreground); font: .88em var(--font-mono); }
+.prose :not(pre) > code { padding: 2px 6px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--secondary); color: var(--foreground); font: .88em var(--font-mono); }
 .prose .highlight { position: relative; margin: 1.8em 0; }
-.prose pre { overflow-x: auto; margin: 0; padding: 22px; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--muted) !important; color: rgba(255,255,255,.83); font: 13px/1.75 var(--font-mono); }
+.prose pre { overflow-x: auto; margin: 0; padding: 22px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--muted) !important; color: var(--foreground); font: 13px/1.75 var(--font-mono); }
 .copy-code { position: absolute; top: 10px; right: 10px; display: inline-flex; align-items: center; height: 26px; padding: 0 8px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--secondary); color: var(--secondary-foreground); font: 500 12px/1 var(--font-sans, system-ui, sans-serif); cursor: pointer; transition: background-color .15s ease, border-color .15s ease, color .15s ease, box-shadow .15s ease, opacity .15s ease; }
 .copy-code:hover { background: var(--accent); color: var(--accent-foreground); border-color: var(--border); }
 .copy-code:focus-visible { outline: none; box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent); }
@@ -195,7 +196,7 @@ flex: 0 0 auto;
 }
 
 .category-list a, .category-list span {
-border: 1px solid var(--border); background: var(--secondary); color: var(--foreground); border-radius: 999px;
+border: 1px solid var(--border); background: var(--secondary); color: var(--foreground); border-radius: var(--radius-md);
 }
 
 .category-list a:hover {
@@ -213,11 +214,11 @@ border-color: var(--ring); background: var(--accent); color: var(--accent-foregr
 }
 .prose p > em:only-child {
   display: inline-block;
-  padding: 5px 14px;
-  background: #0a0a0a;
-  border: 1px solid rgba(255, 255, 255, .08);
-  border-radius: 999px;
-  color: rgba(255, 255, 255, .85);
+  padding: 5px 12px;
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  color: var(--foreground);
   font-size: 0.82em;
   font-style: normal;
   letter-spacing: 0.02em;
