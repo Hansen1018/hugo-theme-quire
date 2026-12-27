@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here.
 
+## [Unreleased]
+
+### Documentation
+
+- README: added a 3000 × 1000 full-width hero banner above the title, built from the real
+  Quire screenshots; the banner can be re-rendered from `docs/brand/banner.html`.
+
 ## [0.2.0] - 2026-12-16
 
 Adopts the shadcn/ui **Luma** style (soft rounded geometry and softer color surfaces), refreshes the Quire brand assets, and fixes the comments, like and gallery regressions found after v0.1.0.

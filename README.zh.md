@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/brand/banner.png" alt="Quire 书帖 — 面向长文写作的安静 Hugo 主题" width="100%" />
+</p>
+
 # Quire
 
 <picture>

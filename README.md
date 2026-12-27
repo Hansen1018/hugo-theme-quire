@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/brand/banner.png" alt="Quire — a quiet Hugo theme for long-form writing" width="100%" />
+</p>
+
 # Quire
 
 <picture>
