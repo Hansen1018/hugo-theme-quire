@@ -8,6 +8,7 @@ All notable changes to this project are documented here.
 
 - README: added a 3000 × 1000 full-width hero banner above the title, built from the real
   Quire screenshots; the banner can be re-rendered from `docs/brand/banner.html`.
+- README banner: raised the collage screenshot heights about 25% for a fuller composition.
 
 ## [0.2.0] - 2026-12-16
 
